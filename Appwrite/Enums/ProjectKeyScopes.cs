@@ -125,7 +125,6 @@ namespace Appwrite.Enums
         public static ProjectKeyScopes ReviewsWrite => new ProjectKeyScopes("reviews.write");
         public static ProjectKeyScopes PresencesRead => new ProjectKeyScopes("presences.read");
         public static ProjectKeyScopes PresencesWrite => new ProjectKeyScopes("presences.write");
-        public static ProjectKeyScopes VideosPlay => new ProjectKeyScopes("videos.play");
         public static ProjectKeyScopes VideosRead => new ProjectKeyScopes("videos.read");
         public static ProjectKeyScopes VideosWrite => new ProjectKeyScopes("videos.write");
         public static ProjectKeyScopes DedicatedDatabasesExecute => new ProjectKeyScopes("dedicatedDatabases.execute");
