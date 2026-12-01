@@ -86,6 +86,9 @@ namespace Appwrite.Models
         [JsonPropertyName("timelineError")]
         public string TimelineError { get; private set; }
 
+        [JsonPropertyName("renditions")]
+        public List<VideoRendition> Renditions { get; private set; }
+
         public Video(
             string id,
             string createdAt,
@@ -111,7 +114,8 @@ namespace Appwrite.Models
             long audioBitRate,
             long audioSampleRate,
             Appwrite.Enums.VideoTimelineStatus timelineStatus,
-            string timelineError
+            string timelineError,
+            List<VideoRendition> renditions
         )
         {
             Id = id;
@@ -139,6 +143,7 @@ namespace Appwrite.Models
             AudioSampleRate = audioSampleRate;
             TimelineStatus = timelineStatus;
             TimelineError = timelineError;
+            Renditions = renditions;
         }
 
         public static Video From(Dictionary<string, object> map) => new Video(
@@ -166,7 +171,8 @@ namespace Appwrite.Models
             audioBitRate: Convert.ToInt64((map.ContainsKey("audioBitRate") ? map["audioBitRate"] : 0)),
             audioSampleRate: Convert.ToInt64((map.ContainsKey("audioSampleRate") ? map["audioSampleRate"] : 0)),
             timelineStatus: new Appwrite.Enums.VideoTimelineStatus((map.ContainsKey("timelineStatus") ? map["timelineStatus"] : "pending").ToString()!),
-            timelineError: (map.ContainsKey("timelineError") ? map["timelineError"] : "").ToString()
+            timelineError: (map.ContainsKey("timelineError") ? map["timelineError"] : "").ToString(),
+            renditions: (map.ContainsKey("renditions") ? map["renditions"] : new List<object>()).ConvertToList<Dictionary<string, object>>().Select(it => Appwrite.Models.VideoRendition.From(map: it)).ToList()
         );
 
         public Dictionary<string, object?> ToMap() => new Dictionary<string, object?>()
@@ -195,7 +201,8 @@ namespace Appwrite.Models
             { "audioBitRate", AudioBitRate },
             { "audioSampleRate", AudioSampleRate },
             { "timelineStatus", TimelineStatus.Value },
-            { "timelineError", TimelineError }
+            { "timelineError", TimelineError },
+            { "renditions", Renditions?.Select(it => it.ToMap()).ToList() }
         };
     }
 }
