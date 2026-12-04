@@ -11,7 +11,7 @@ Client client = new Client()
 Account account = new Account(client);
 
 Appwrite.Models.Token result = await account.UpdateRecoveryOTP(
-    userId: "<USER_ID>",
+    tokenId: "<TOKEN_ID>",
     secret: "<SECRET>",
     password: "password"
 );
