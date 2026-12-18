@@ -10,8 +10,7 @@ Client client = new Client()
 
 Avatars avatars = new Avatars(client);
 
-await avatars.DeletePhoto(
-    userId: "<USER_ID>" // optional
-);
+await avatars.DeletePhoto();
+
 
 ```

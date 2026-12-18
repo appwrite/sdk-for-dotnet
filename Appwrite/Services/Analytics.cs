@@ -482,237 +482,6 @@ namespace Appwrite.Services
         }
 
         /// <para>
-        /// List the goals of an analytics property.
-        /// </para>
-        /// </summary>
-        public Task<Models.AnalyticsGoalList> ListGoals(string propertyId, List<string>? queries = null, string? search = null, bool? total = null)
-        {
-            if (propertyId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"propertyId\"");
-            }
-
-            var apiPath = "/analytics/properties/{propertyId}/goals"
-                .Replace("{propertyId}", Client.EncodePath(propertyId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "queries", queries },
-                { "search", search },
-                { "total", total }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.AnalyticsGoalList Convert(Dictionary<string, object> it)
-            {
-                return Models.AnalyticsGoalList.From(map: it);
-            }
-
-            return _client.Call<Models.AnalyticsGoalList>(
-                method: "GET",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
-        /// Create a goal on an analytics property. An `event` goal completes on a
-        /// custom event name; a `page` goal completes on a view of a matching path,
-        /// where `*` matches within one path segment and `**` across segments. Either
-        /// can be narrowed with `props.<key>` queries.
-        /// </para>
-        /// </summary>
-        public Task<Models.AnalyticsGoal> CreateGoal(string propertyId, string goalId, string name, Appwrite.Enums.AnalyticsGoalType type, string? eventName = null, string? pagePath = null, List<string>? queries = null)
-        {
-            if (propertyId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"propertyId\"");
-            }
-
-            var apiPath = "/analytics/properties/{propertyId}/goals"
-                .Replace("{propertyId}", Client.EncodePath(propertyId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "goalId", goalId },
-                { "name", name },
-                { "type", type?.Value },
-                { "eventName", eventName },
-                { "pagePath", pagePath },
-                { "queries", queries }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "application/json" },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.AnalyticsGoal Convert(Dictionary<string, object> it)
-            {
-                return Models.AnalyticsGoal.From(map: it);
-            }
-
-            return _client.Call<Models.AnalyticsGoal>(
-                method: "POST",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
-        /// Get an analytics goal by its unique ID.
-        /// </para>
-        /// </summary>
-        public Task<Models.AnalyticsGoal> GetGoal(string propertyId, string goalId)
-        {
-            if (propertyId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"propertyId\"");
-            }
-
-            if (goalId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"goalId\"");
-            }
-
-            var apiPath = "/analytics/properties/{propertyId}/goals/{goalId}"
-                .Replace("{propertyId}", Client.EncodePath(propertyId))
-                .Replace("{goalId}", Client.EncodePath(goalId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.AnalyticsGoal Convert(Dictionary<string, object> it)
-            {
-                return Models.AnalyticsGoal.From(map: it);
-            }
-
-            return _client.Call<Models.AnalyticsGoal>(
-                method: "GET",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
-        /// Update an analytics goal. Only the attributes you pass are changed; omitted
-        /// attributes keep their current value. Switching `type` also needs the
-        /// matching `eventName` or `pagePath`, and an empty value for the other.
-        /// </para>
-        /// </summary>
-        public Task<Models.AnalyticsGoal> UpdateGoal(string propertyId, string goalId, string? name = null, Appwrite.Enums.AnalyticsGoalType? type = null, string? eventName = null, string? pagePath = null, List<string>? queries = null)
-        {
-            if (propertyId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"propertyId\"");
-            }
-
-            if (goalId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"goalId\"");
-            }
-
-            var apiPath = "/analytics/properties/{propertyId}/goals/{goalId}"
-                .Replace("{propertyId}", Client.EncodePath(propertyId))
-                .Replace("{goalId}", Client.EncodePath(goalId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "name", name },
-                { "type", type?.Value },
-                { "eventName", eventName },
-                { "pagePath", pagePath },
-                { "queries", queries }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "application/json" },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.AnalyticsGoal Convert(Dictionary<string, object> it)
-            {
-                return Models.AnalyticsGoal.From(map: it);
-            }
-
-            return _client.Call<Models.AnalyticsGoal>(
-                method: "PATCH",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
-        /// Delete an analytics goal. Its conversions are computed at read time, so no
-        /// event data is removed.
-        /// </para>
-        /// </summary>
-        public Task<object> DeleteGoal(string propertyId, string goalId)
-        {
-            if (propertyId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"propertyId\"");
-            }
-
-            if (goalId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"goalId\"");
-            }
-
-            var apiPath = "/analytics/properties/{propertyId}/goals/{goalId}"
-                .Replace("{propertyId}", Client.EncodePath(propertyId))
-                .Replace("{goalId}", Client.EncodePath(goalId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "application/json" },
-                { "accept", "application/json" }
-            };
-
-
-
-            return _client.Call<object>(
-                method: "DELETE",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!);
-
-        }
-
-        /// <para>
         /// Read analytics metrics (visitors, sessions, pageviews, events, bounceRate,
         /// …) for a property over a date range.
         /// 
@@ -736,29 +505,13 @@ namespace Appwrite.Services
         /// Custom event props: `dimensions[]=props` ranks the prop keys seen in the
         /// window, and adding `propKey` ranks the values of that one key. `queries[]`
         /// filters on a prop's value with the `props.<key>` attribute, e.g.
-        /// `Query.equal("props.plan", ["pro"])`.
-        /// 
-        /// Breakdown rows read from events carry `firstSeen` and `lastSeen`, the first
-        /// and last event time for that value in the window. For a mobile app,
-        /// `dimensions[]=props` with `propKey=appVersion` lists its releases with when
-        /// each was first seen, and `Query.equal("props.appVersion", ["1.2.0",
-        /// "1.3.0"])` narrows a series or breakdown to those versions.
-        /// 
-        /// **Totals include bots** (crawlers, AI agents, monitors). For human traffic
-        /// only, filter with `Query.equal("trafficType", ["human"])`; break down by
-        /// `trafficType`, `botCategory` or `botName` to analyse the bots.
-        /// 
-        /// Goals: pass `goalId` to add `conversions`, `conversionEvents` and
-        /// `conversionRate` to every row; `visitors` stays the row's full population.
-        /// `dimensions[]=goal` returns one row per goal, with `value` the goal name,
-        /// `visitors` its converters and `events` its completions. `goalId` is not
-        /// available with the `entryPage` and `exitPage` breakdowns yet.
+        /// `equal("props.plan", ["pro"])`.
         /// 
         /// Combining `dimensions[]` with `interval` is not supported yet. `queries[]`
         /// filters the underlying events using standard Utopia query syntax.
         /// </para>
         /// </summary>
-        public Task<Models.AnalyticsMetricList> ListMetrics(string propertyId, List<string>? queries = null, Appwrite.Enums.AnalyticsInterval? interval = null, List<Appwrite.Enums.AnalyticsDimension>? dimensions = null, string? propKey = null, string? goalId = null, string? dateRange = null, string? startAt = null, string? endAt = null, long? limit = null, bool? total = null)
+        public Task<Models.AnalyticsMetricList> ListMetrics(string propertyId, List<string>? queries = null, Appwrite.Enums.AnalyticsInterval? interval = null, List<Appwrite.Enums.AnalyticsDimension>? dimensions = null, string? propKey = null, string? dateRange = null, string? startAt = null, string? endAt = null, long? limit = null, bool? total = null)
         {
             if (propertyId == "")
             {
@@ -774,7 +527,6 @@ namespace Appwrite.Services
                 { "interval", interval?.Value },
                 { "dimensions", dimensions?.Select(e => e.Value).ToList() },
                 { "propKey", propKey },
-                { "goalId", goalId },
                 { "dateRange", dateRange },
                 { "startAt", startAt },
                 { "endAt", endAt },

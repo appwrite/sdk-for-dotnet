@@ -116,14 +116,12 @@ namespace Appwrite.Services
         /// 
         /// </para>
         /// </summary>
-        public Task<Models.VideoCodecList> ListCodecs(List<string>? queries = null, bool? total = null)
+        public Task<Models.VideoCodecList> ListCodecs()
         {
             var apiPath = "/videos/codecs";
 
             var apiParameters = new Dictionary<string, object?>()
             {
-                { "queries", queries },
-                { "total", total }
             };
 
             var apiHeaders = new Dictionary<string, string>()

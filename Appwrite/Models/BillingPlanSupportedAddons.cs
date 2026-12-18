@@ -20,56 +20,28 @@ namespace Appwrite.Models
         [JsonPropertyName("premiumGeoDBOrg")]
         public bool PremiumGeoDBOrg { get; private set; }
 
-        [JsonPropertyName("sso")]
-        public bool Sso { get; private set; }
-
-        [JsonPropertyName("ssoOrg")]
-        public bool SsoOrg { get; private set; }
-
-        [JsonPropertyName("backup_recovery")]
-        public bool BackupRecovery { get; private set; }
-
-        [JsonPropertyName("ldap")]
-        public bool Ldap { get; private set; }
-
         public BillingPlanSupportedAddons(
             bool baa,
             bool premiumGeoDB,
-            bool premiumGeoDBOrg,
-            bool sso,
-            bool ssoOrg,
-            bool backupRecovery,
-            bool ldap
+            bool premiumGeoDBOrg
         )
         {
             Baa = baa;
             PremiumGeoDB = premiumGeoDB;
             PremiumGeoDBOrg = premiumGeoDBOrg;
-            Sso = sso;
-            SsoOrg = ssoOrg;
-            BackupRecovery = backupRecovery;
-            Ldap = ldap;
         }
 
         public static BillingPlanSupportedAddons From(Dictionary<string, object> map) => new BillingPlanSupportedAddons(
             baa: (bool)(map.ContainsKey("baa") ? map["baa"] : false),
             premiumGeoDB: (bool)(map.ContainsKey("premiumGeoDB") ? map["premiumGeoDB"] : false),
-            premiumGeoDBOrg: (bool)(map.ContainsKey("premiumGeoDBOrg") ? map["premiumGeoDBOrg"] : false),
-            sso: (bool)(map.ContainsKey("sso") ? map["sso"] : false),
-            ssoOrg: (bool)(map.ContainsKey("ssoOrg") ? map["ssoOrg"] : false),
-            backupRecovery: (bool)(map.ContainsKey("backup_recovery") ? map["backup_recovery"] : false),
-            ldap: (bool)(map.ContainsKey("ldap") ? map["ldap"] : false)
+            premiumGeoDBOrg: (bool)(map.ContainsKey("premiumGeoDBOrg") ? map["premiumGeoDBOrg"] : false)
         );
 
         public Dictionary<string, object?> ToMap() => new Dictionary<string, object?>()
         {
             { "baa", Baa },
             { "premiumGeoDB", PremiumGeoDB },
-            { "premiumGeoDBOrg", PremiumGeoDBOrg },
-            { "sso", Sso },
-            { "ssoOrg", SsoOrg },
-            { "backup_recovery", BackupRecovery },
-            { "ldap", Ldap }
+            { "premiumGeoDBOrg", PremiumGeoDBOrg }
         };
     }
 }

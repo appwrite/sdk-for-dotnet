@@ -57,7 +57,7 @@ namespace Appwrite.Services
         /// API.
         /// </para>
         /// </summary>
-        public Task<Models.Function> Create(string functionId, string name, Appwrite.Enums.Runtime runtime, List<string>? execute = null, List<string>? events = null, string? schedule = null, long? timeout = null, bool? enabled = null, bool? logging = null, string? entrypoint = null, string? commands = null, List<Appwrite.Enums.ProjectKeyScopes>? scopes = null, string? installationId = null, string? providerRepositoryId = null, string? providerBranch = null, bool? providerSilentMode = null, string? providerRootDirectory = null, List<string>? providerBranches = null, List<string>? providerPaths = null, string? buildSpecification = null, string? runtimeSpecification = null, long? deploymentRetention = null, long? interval = null, string? description = null, bool? providerComments = null, bool? providerDeployments = null, bool? providerStatuses = null, string? framework = null)
+        public Task<Models.Function> Create(string functionId, string name, Appwrite.Enums.Runtime runtime, List<string>? execute = null, List<string>? events = null, string? schedule = null, long? timeout = null, bool? enabled = null, bool? logging = null, string? entrypoint = null, string? commands = null, List<Appwrite.Enums.ProjectKeyScopes>? scopes = null, string? installationId = null, string? providerRepositoryId = null, string? providerBranch = null, bool? providerSilentMode = null, string? providerRootDirectory = null, List<string>? providerBranches = null, List<string>? providerPaths = null, string? buildSpecification = null, string? runtimeSpecification = null, long? deploymentRetention = null, long? interval = null, string? description = null)
         {
             var apiPath = "/functions";
 
@@ -86,11 +86,7 @@ namespace Appwrite.Services
                 { "runtimeSpecification", runtimeSpecification },
                 { "deploymentRetention", deploymentRetention },
                 { "interval", interval },
-                { "description", description },
-                { "providerComments", providerComments },
-                { "providerDeployments", providerDeployments },
-                { "providerStatuses", providerStatuses },
-                { "framework", framework }
+                { "description", description }
             };
 
             var apiHeaders = new Dictionary<string, string>()
@@ -116,53 +112,16 @@ namespace Appwrite.Services
         }
 
         /// <para>
-        /// List the web frameworks functions can run on this server, such as Express,
-        /// with the runtimes each one supports.
-        /// </para>
-        /// </summary>
-        public Task<Models.FunctionFrameworkList> ListFrameworks(List<string>? queries = null, bool? total = null)
-        {
-            var apiPath = "/functions/frameworks";
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "queries", queries },
-                { "total", total }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.FunctionFrameworkList Convert(Dictionary<string, object> it)
-            {
-                return Models.FunctionFrameworkList.From(map: it);
-            }
-
-            return _client.Call<Models.FunctionFrameworkList>(
-                method: "GET",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
         /// Get a list of all runtimes that are currently active on your instance.
         /// </para>
         /// </summary>
-        public Task<Models.RuntimeList> ListRuntimes(bool? total = null, List<string>? queries = null)
+        public Task<Models.RuntimeList> ListRuntimes(bool? total = null)
         {
             var apiPath = "/functions/runtimes";
 
             var apiParameters = new Dictionary<string, object?>()
             {
-                { "total", total },
-                { "queries", queries }
+                { "total", total }
             };
 
             var apiHeaders = new Dictionary<string, string>()
@@ -264,7 +223,7 @@ namespace Appwrite.Services
         /// Update function by its unique ID.
         /// </para>
         /// </summary>
-        public Task<Models.Function> Update(string functionId, string name, Appwrite.Enums.Runtime? runtime = null, List<string>? execute = null, List<string>? events = null, string? schedule = null, long? timeout = null, bool? enabled = null, bool? logging = null, string? entrypoint = null, string? commands = null, List<Appwrite.Enums.ProjectKeyScopes>? scopes = null, string? installationId = null, string? providerRepositoryId = null, string? providerBranch = null, bool? providerSilentMode = null, string? providerRootDirectory = null, List<string>? providerBranches = null, List<string>? providerPaths = null, string? buildSpecification = null, string? runtimeSpecification = null, long? deploymentRetention = null, long? interval = null, string? description = null, bool? providerComments = null, bool? providerDeployments = null, bool? providerStatuses = null, string? framework = null, bool? emailEnabled = null)
+        public Task<Models.Function> Update(string functionId, string name, Appwrite.Enums.Runtime? runtime = null, List<string>? execute = null, List<string>? events = null, string? schedule = null, long? timeout = null, bool? enabled = null, bool? logging = null, string? entrypoint = null, string? commands = null, List<Appwrite.Enums.ProjectKeyScopes>? scopes = null, string? installationId = null, string? providerRepositoryId = null, string? providerBranch = null, bool? providerSilentMode = null, string? providerRootDirectory = null, List<string>? providerBranches = null, List<string>? providerPaths = null, string? buildSpecification = null, string? runtimeSpecification = null, long? deploymentRetention = null, long? interval = null, string? description = null, bool? emailEnabled = null)
         {
             if (functionId == "")
             {
@@ -299,10 +258,6 @@ namespace Appwrite.Services
                 { "deploymentRetention", deploymentRetention },
                 { "interval", interval },
                 { "description", description },
-                { "providerComments", providerComments },
-                { "providerDeployments", providerDeployments },
-                { "providerStatuses", providerStatuses },
-                { "framework", framework },
                 { "emailEnabled", emailEnabled }
             };
 
@@ -453,9 +408,9 @@ namespace Appwrite.Services
         /// version of your code function. To execute your newly uploaded code, you'll
         /// need to update the function's deployment to use your new deployment UID.
         /// 
-        /// This endpoint accepts a tar or tar.gz file containing your code. Make sure
-        /// to include any dependencies your code has within the archive. You can learn
-        /// more about code packaging in the [Appwrite Cloud Functions
+        /// This endpoint accepts a tar.gz file compressed with your code. Make sure to
+        /// include any dependencies your code has within the compressed file. You can
+        /// learn more about code packaging in the [Appwrite Cloud Functions
         /// tutorial](https://appwrite.io/docs/functions).
         /// 
         /// Use the "command" param to set the entrypoint used to execute your code.

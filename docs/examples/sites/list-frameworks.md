@@ -11,8 +11,7 @@ Client client = new Client()
 Sites sites = new Sites(client);
 
 Appwrite.Models.FrameworkList result = await sites.ListFrameworks(
-    total: false, // optional
-    queries: new List<string>() // optional
+    total: false // optional
 );
 
 ```

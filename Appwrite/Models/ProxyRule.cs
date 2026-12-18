@@ -62,9 +62,6 @@ namespace Appwrite.Models
         [JsonPropertyName("certificateStatus")]
         public string CertificateStatus { get; private set; }
 
-        [JsonPropertyName("records")]
-        public List<ProxyRuleRecord>? Records { get; private set; }
-
         [JsonPropertyName("protocol")]
         public Appwrite.Enums.ProxyRuleProtocol Protocol { get; private set; }
 
@@ -86,7 +83,6 @@ namespace Appwrite.Models
             string renewAt,
             string expireAt,
             string certificateStatus,
-            List<ProxyRuleRecord>? records,
             Appwrite.Enums.ProxyRuleProtocol protocol
         )
         {
@@ -107,7 +103,6 @@ namespace Appwrite.Models
             RenewAt = renewAt;
             ExpireAt = expireAt;
             CertificateStatus = certificateStatus;
-            Records = records;
             Protocol = protocol;
         }
 
@@ -133,9 +128,6 @@ namespace Appwrite.Models
             renewAt: map["renewAt"].ToString(),
             expireAt: (map.ContainsKey("expireAt") ? map["expireAt"] : "").ToString(),
             certificateStatus: (map.ContainsKey("certificateStatus") ? map["certificateStatus"] : "").ToString(),
-            records: map.TryGetValue("records", out var arrayRaw18) && arrayRaw18 != null
-                                    ? arrayRaw18.ConvertToList<Dictionary<string, object>>().Select(it => Appwrite.Models.ProxyRuleRecord.From(map: it)).ToList()
-                                    : null,
             protocol: new Appwrite.Enums.ProxyRuleProtocol((map.ContainsKey("protocol") ? map["protocol"] : "http").ToString()!)
         );
 
@@ -158,7 +150,6 @@ namespace Appwrite.Models
             { "renewAt", RenewAt },
             { "expireAt", ExpireAt },
             { "certificateStatus", CertificateStatus },
-            { "records", Records?.Select(it => it.ToMap()).ToList() },
             { "protocol", Protocol.Value }
         };
     }

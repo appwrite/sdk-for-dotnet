@@ -44,9 +44,6 @@ namespace Appwrite.Enums
         public static BuildRuntime PythonMl311 => new BuildRuntime("python-ml-3.11");
         public static BuildRuntime PythonMl312 => new BuildRuntime("python-ml-3.12");
         public static BuildRuntime PythonMl313 => new BuildRuntime("python-ml-3.13");
-        public static BuildRuntime Deno121 => new BuildRuntime("deno-1.21");
-        public static BuildRuntime Deno124 => new BuildRuntime("deno-1.24");
-        public static BuildRuntime Deno135 => new BuildRuntime("deno-1.35");
         public static BuildRuntime Deno140 => new BuildRuntime("deno-1.40");
         public static BuildRuntime Deno146 => new BuildRuntime("deno-1.46");
         public static BuildRuntime Deno20 => new BuildRuntime("deno-2.0");
@@ -72,7 +69,6 @@ namespace Appwrite.Enums
         public static BuildRuntime Dotnet70 => new BuildRuntime("dotnet-7.0");
         public static BuildRuntime Dotnet80 => new BuildRuntime("dotnet-8.0");
         public static BuildRuntime Dotnet10 => new BuildRuntime("dotnet-10");
-        public static BuildRuntime Dotnet11 => new BuildRuntime("dotnet-11");
         public static BuildRuntime Java80 => new BuildRuntime("java-8.0");
         public static BuildRuntime Java110 => new BuildRuntime("java-11.0");
         public static BuildRuntime Java170 => new BuildRuntime("java-17.0");
@@ -80,7 +76,6 @@ namespace Appwrite.Enums
         public static BuildRuntime Java210 => new BuildRuntime("java-21.0");
         public static BuildRuntime Java22 => new BuildRuntime("java-22");
         public static BuildRuntime Java25 => new BuildRuntime("java-25");
-        public static BuildRuntime Java27 => new BuildRuntime("java-27");
         public static BuildRuntime Swift55 => new BuildRuntime("swift-5.5");
         public static BuildRuntime Swift58 => new BuildRuntime("swift-5.8");
         public static BuildRuntime Swift59 => new BuildRuntime("swift-5.9");
@@ -91,7 +86,6 @@ namespace Appwrite.Enums
         public static BuildRuntime Kotlin19 => new BuildRuntime("kotlin-1.9");
         public static BuildRuntime Kotlin20 => new BuildRuntime("kotlin-2.0");
         public static BuildRuntime Kotlin23 => new BuildRuntime("kotlin-2.3");
-        public static BuildRuntime Kotlin25 => new BuildRuntime("kotlin-2.5");
         public static BuildRuntime Cpp17 => new BuildRuntime("cpp-17");
         public static BuildRuntime Cpp20 => new BuildRuntime("cpp-20");
         public static BuildRuntime Bun10 => new BuildRuntime("bun-1.0");

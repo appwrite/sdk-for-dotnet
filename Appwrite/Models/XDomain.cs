@@ -44,12 +44,6 @@ namespace Appwrite.Models
         [JsonPropertyName("transferStatus")]
         public Appwrite.Enums.DomainTransferStatusEnum? TransferStatus { get; private set; }
 
-        [JsonPropertyName("registrantVerificationEmail")]
-        public string? RegistrantVerificationEmail { get; private set; }
-
-        [JsonPropertyName("registrantVerificationDeadline")]
-        public string? RegistrantVerificationDeadline { get; private set; }
-
         [JsonPropertyName("teamId")]
         public string TeamId { get; private set; }
 
@@ -68,8 +62,6 @@ namespace Appwrite.Models
             bool autoRenewal,
             long renewalPrice,
             Appwrite.Enums.DomainTransferStatusEnum? transferStatus,
-            string? registrantVerificationEmail,
-            string? registrantVerificationDeadline,
             string teamId,
             List<DnsRecord> dnsRecords
         )
@@ -85,8 +77,6 @@ namespace Appwrite.Models
             AutoRenewal = autoRenewal;
             RenewalPrice = renewalPrice;
             TransferStatus = transferStatus;
-            RegistrantVerificationEmail = registrantVerificationEmail;
-            RegistrantVerificationDeadline = registrantVerificationDeadline;
             TeamId = teamId;
             DnsRecords = dnsRecords;
         }
@@ -107,8 +97,6 @@ namespace Appwrite.Models
                                 ? null
                                 : new Appwrite.Enums.DomainTransferStatusEnum(enumRaw11.ToString()!)
                             : null,
-            registrantVerificationEmail: map.TryGetValue("registrantVerificationEmail", out var registrantVerificationEmail) ? registrantVerificationEmail?.ToString() : null,
-            registrantVerificationDeadline: map.TryGetValue("registrantVerificationDeadline", out var registrantVerificationDeadline) ? registrantVerificationDeadline?.ToString() : null,
             teamId: (map.ContainsKey("teamId") ? map["teamId"] : "").ToString(),
             dnsRecords: (map.ContainsKey("dnsRecords") ? map["dnsRecords"] : new List<object>()).ConvertToList<Dictionary<string, object>>().Select(it => Appwrite.Models.DnsRecord.From(map: it)).ToList()
         );
@@ -126,8 +114,6 @@ namespace Appwrite.Models
             { "autoRenewal", AutoRenewal },
             { "renewalPrice", RenewalPrice },
             { "transferStatus", TransferStatus?.Value },
-            { "registrantVerificationEmail", RegistrantVerificationEmail },
-            { "registrantVerificationDeadline", RegistrantVerificationDeadline },
             { "teamId", TeamId },
             { "dnsRecords", DnsRecords?.Select(it => it.ToMap()).ToList() }
         };

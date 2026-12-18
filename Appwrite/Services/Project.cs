@@ -1183,43 +1183,6 @@ namespace Appwrite.Services
         }
 
         /// <para>
-        /// Update the project OAuth2 Bird configuration.
-        /// </para>
-        /// </summary>
-        public Task<Models.OAuth2Bird> UpdateOAuth2Bird(string? clientId = null, string? clientSecret = null, bool? enabled = null)
-        {
-            var apiPath = "/project/oauth2/bird";
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "clientId", clientId },
-                { "clientSecret", clientSecret },
-                { "enabled", enabled }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "application/json" },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.OAuth2Bird Convert(Dictionary<string, object> it)
-            {
-                return Models.OAuth2Bird.From(map: it);
-            }
-
-            return _client.Call<Models.OAuth2Bird>(
-                method: "PATCH",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
         /// Update the project OAuth2 Bitbucket configuration.
         /// </para>
         /// </summary>
@@ -1322,44 +1285,6 @@ namespace Appwrite.Services
             }
 
             return _client.Call<Models.OAuth2Box>(
-                method: "PATCH",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
-        /// Update the project OAuth2 Clerk configuration.
-        /// </para>
-        /// </summary>
-        public Task<Models.OAuth2Clerk> UpdateOAuth2Clerk(string? clientId = null, string? clientSecret = null, string? endpoint = null, bool? enabled = null)
-        {
-            var apiPath = "/project/oauth2/clerk";
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "clientId", clientId },
-                { "clientSecret", clientSecret },
-                { "endpoint", endpoint },
-                { "enabled", enabled }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "application/json" },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.OAuth2Clerk Convert(Dictionary<string, object> it)
-            {
-                return Models.OAuth2Clerk.From(map: it);
-            }
-
-            return _client.Call<Models.OAuth2Clerk>(
                 method: "PATCH",
                 path: apiPath,
                 headers: apiHeaders,
@@ -2834,43 +2759,6 @@ namespace Appwrite.Services
         }
 
         /// <para>
-        /// Update the project OAuth2 Supabase configuration.
-        /// </para>
-        /// </summary>
-        public Task<Models.OAuth2Supabase> UpdateOAuth2Supabase(string? clientId = null, string? clientSecret = null, bool? enabled = null)
-        {
-            var apiPath = "/project/oauth2/supabase";
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "clientId", clientId },
-                { "clientSecret", clientSecret },
-                { "enabled", enabled }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "application/json" },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.OAuth2Supabase Convert(Dictionary<string, object> it)
-            {
-                return Models.OAuth2Supabase.From(map: it);
-            }
-
-            return _client.Call<Models.OAuth2Supabase>(
-                method: "PATCH",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
         /// Update the project OAuth2 TikTok configuration.
         /// </para>
         /// </summary>
@@ -3606,151 +3494,139 @@ namespace Appwrite.Services
                 {
                     return Appwrite.Models.OAuth2Netlify.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue31) && idValue31?.ToString() == "clerk")
-                {
-                    return Appwrite.Models.OAuth2Clerk.From(map: it);
-                }
-                if (it.TryGetValue("$id", out var idValue32) && idValue32?.ToString() == "supabase")
-                {
-                    return Appwrite.Models.OAuth2Supabase.From(map: it);
-                }
-                if (it.TryGetValue("$id", out var idValue33) && idValue33?.ToString() == "railway")
+                if (it.TryGetValue("$id", out var idValue31) && idValue31?.ToString() == "railway")
                 {
                     return Appwrite.Models.OAuth2Railway.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue34) && idValue34?.ToString() == "reddit")
+                if (it.TryGetValue("$id", out var idValue32) && idValue32?.ToString() == "reddit")
                 {
                     return Appwrite.Models.OAuth2Reddit.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue35) && idValue35?.ToString() == "vercel")
+                if (it.TryGetValue("$id", out var idValue33) && idValue33?.ToString() == "vercel")
                 {
                     return Appwrite.Models.OAuth2Vercel.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue36) && idValue36?.ToString() == "atlassian")
+                if (it.TryGetValue("$id", out var idValue34) && idValue34?.ToString() == "atlassian")
                 {
                     return Appwrite.Models.OAuth2Atlassian.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue37) && idValue37?.ToString() == "line")
+                if (it.TryGetValue("$id", out var idValue35) && idValue35?.ToString() == "line")
                 {
                     return Appwrite.Models.OAuth2Line.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue38) && idValue38?.ToString() == "linear")
+                if (it.TryGetValue("$id", out var idValue36) && idValue36?.ToString() == "linear")
                 {
                     return Appwrite.Models.OAuth2Linear.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue39) && idValue39?.ToString() == "roblox")
+                if (it.TryGetValue("$id", out var idValue37) && idValue37?.ToString() == "roblox")
                 {
                     return Appwrite.Models.OAuth2Roblox.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue40) && idValue40?.ToString() == "workos")
+                if (it.TryGetValue("$id", out var idValue38) && idValue38?.ToString() == "workos")
                 {
                     return Appwrite.Models.OAuth2WorkOS.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue41) && idValue41?.ToString() == "resend")
+                if (it.TryGetValue("$id", out var idValue39) && idValue39?.ToString() == "resend")
                 {
                     return Appwrite.Models.OAuth2Resend.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue42) && idValue42?.ToString() == "bird")
-                {
-                    return Appwrite.Models.OAuth2Bird.From(map: it);
-                }
-                if (it.TryGetValue("$id", out var idValue43) && idValue43?.ToString() == "cloudflare")
+                if (it.TryGetValue("$id", out var idValue40) && idValue40?.ToString() == "cloudflare")
                 {
                     return Appwrite.Models.OAuth2Cloudflare.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue44) && idValue44?.ToString() == "linkedin")
+                if (it.TryGetValue("$id", out var idValue41) && idValue41?.ToString() == "linkedin")
                 {
                     return Appwrite.Models.OAuth2Linkedin.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue45) && idValue45?.ToString() == "disqus")
+                if (it.TryGetValue("$id", out var idValue42) && idValue42?.ToString() == "disqus")
                 {
                     return Appwrite.Models.OAuth2Disqus.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue46) && idValue46?.ToString() == "amazon")
+                if (it.TryGetValue("$id", out var idValue43) && idValue43?.ToString() == "amazon")
                 {
                     return Appwrite.Models.OAuth2Amazon.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue47) && idValue47?.ToString() == "etsy")
+                if (it.TryGetValue("$id", out var idValue44) && idValue44?.ToString() == "etsy")
                 {
                     return Appwrite.Models.OAuth2Etsy.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue48) && idValue48?.ToString() == "facebook")
+                if (it.TryGetValue("$id", out var idValue45) && idValue45?.ToString() == "facebook")
                 {
                     return Appwrite.Models.OAuth2Facebook.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue49) && idValue49?.ToString() == "tradeshift")
+                if (it.TryGetValue("$id", out var idValue46) && idValue46?.ToString() == "tradeshift")
                 {
                     return Appwrite.Models.OAuth2Tradeshift.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue50) && idValue50?.ToString() == "tradeshiftBox")
+                if (it.TryGetValue("$id", out var idValue47) && idValue47?.ToString() == "tradeshiftBox")
                 {
                     return Appwrite.Models.OAuth2Tradeshift.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue51) && idValue51?.ToString() == "paypal")
+                if (it.TryGetValue("$id", out var idValue48) && idValue48?.ToString() == "paypal")
                 {
                     return Appwrite.Models.OAuth2Paypal.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue52) && idValue52?.ToString() == "paypalSandbox")
+                if (it.TryGetValue("$id", out var idValue49) && idValue49?.ToString() == "paypalSandbox")
                 {
                     return Appwrite.Models.OAuth2Paypal.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue53) && idValue53?.ToString() == "gitlab")
+                if (it.TryGetValue("$id", out var idValue50) && idValue50?.ToString() == "gitlab")
                 {
                     return Appwrite.Models.OAuth2Gitlab.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue54) && idValue54?.ToString() == "authentik")
+                if (it.TryGetValue("$id", out var idValue51) && idValue51?.ToString() == "authentik")
                 {
                     return Appwrite.Models.OAuth2Authentik.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue55) && idValue55?.ToString() == "auth0")
+                if (it.TryGetValue("$id", out var idValue52) && idValue52?.ToString() == "auth0")
                 {
                     return Appwrite.Models.OAuth2Auth0.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue56) && idValue56?.ToString() == "fusionauth")
+                if (it.TryGetValue("$id", out var idValue53) && idValue53?.ToString() == "fusionauth")
                 {
                     return Appwrite.Models.OAuth2FusionAuth.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue57) && idValue57?.ToString() == "keycloak")
+                if (it.TryGetValue("$id", out var idValue54) && idValue54?.ToString() == "keycloak")
                 {
                     return Appwrite.Models.OAuth2Keycloak.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue58) && idValue58?.ToString() == "oidc")
+                if (it.TryGetValue("$id", out var idValue55) && idValue55?.ToString() == "oidc")
                 {
                     return Appwrite.Models.OAuth2Oidc.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue59) && idValue59?.ToString() == "apple")
+                if (it.TryGetValue("$id", out var idValue56) && idValue56?.ToString() == "apple")
                 {
                     return Appwrite.Models.OAuth2Apple.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue60) && idValue60?.ToString() == "okta")
+                if (it.TryGetValue("$id", out var idValue57) && idValue57?.ToString() == "okta")
                 {
                     return Appwrite.Models.OAuth2Okta.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue61) && idValue61?.ToString() == "kick")
+                if (it.TryGetValue("$id", out var idValue58) && idValue58?.ToString() == "kick")
                 {
                     return Appwrite.Models.OAuth2Kick.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue62) && idValue62?.ToString() == "microsoft")
+                if (it.TryGetValue("$id", out var idValue59) && idValue59?.ToString() == "microsoft")
                 {
                     return Appwrite.Models.OAuth2Microsoft.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue63) && idValue63?.ToString() == "tiktok")
+                if (it.TryGetValue("$id", out var idValue60) && idValue60?.ToString() == "tiktok")
                 {
                     return Appwrite.Models.OAuth2TikTok.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue64) && idValue64?.ToString() == "kakao")
+                if (it.TryGetValue("$id", out var idValue61) && idValue61?.ToString() == "kakao")
                 {
                     return Appwrite.Models.OAuth2Kakao.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue65) && idValue65?.ToString() == "naver")
+                if (it.TryGetValue("$id", out var idValue62) && idValue62?.ToString() == "naver")
                 {
                     return Appwrite.Models.OAuth2Naver.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue66) && idValue66?.ToString() == "vipps")
+                if (it.TryGetValue("$id", out var idValue63) && idValue63?.ToString() == "vipps")
                 {
                     return Appwrite.Models.OAuth2Vipps.From(map: it);
                 }
-                if (it.TryGetValue("$id", out var idValue67) && idValue67?.ToString() == "vippsSandbox")
+                if (it.TryGetValue("$id", out var idValue64) && idValue64?.ToString() == "vippsSandbox")
                 {
                     return Appwrite.Models.OAuth2Vipps.From(map: it);
                 }
@@ -3803,8 +3679,8 @@ namespace Appwrite.Services
         }
 
         /// <para>
-        /// List the platforms and their configurations for the current project. A
-        /// platform ID missing from this list may still be in use by another project.
+        /// Get a list of all platforms in the project. This endpoint returns an array
+        /// of all platforms and their configurations.
         /// </para>
         /// </summary>
         public Task<Models.PlatformList> ListPlatforms(List<string>? queries = null, bool? total = null)
@@ -5270,10 +5146,6 @@ namespace Appwrite.Services
                 if (it.TryGetValue("$id", out var idValue20) && idValue20?.ToString() == "account-devices")
                 {
                     return Appwrite.Models.PolicyAccountDevices.From(map: it);
-                }
-                if (it.TryGetValue("$id", out var idValue21) && idValue21?.ToString() == "ai-data")
-                {
-                    return Appwrite.Models.PolicyAiData.From(map: it);
                 }
                 throw new System.Exception("Unable to match response to any expected response model");
             }

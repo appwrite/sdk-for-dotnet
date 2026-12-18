@@ -83,9 +83,6 @@ namespace Appwrite.Models
         [JsonPropertyName("commands")]
         public string Commands { get; private set; }
 
-        [JsonPropertyName("framework")]
-        public string Framework { get; private set; }
-
         [JsonPropertyName("version")]
         public string Version { get; private set; }
 
@@ -103,15 +100,6 @@ namespace Appwrite.Models
 
         [JsonPropertyName("providerSilentMode")]
         public bool ProviderSilentMode { get; private set; }
-
-        [JsonPropertyName("providerComments")]
-        public bool ProviderComments { get; private set; }
-
-        [JsonPropertyName("providerDeployments")]
-        public bool ProviderDeployments { get; private set; }
-
-        [JsonPropertyName("providerStatuses")]
-        public bool ProviderStatuses { get; private set; }
 
         [JsonPropertyName("providerBranches")]
         public List<string> ProviderBranches { get; private set; }
@@ -153,16 +141,12 @@ namespace Appwrite.Models
             long timeout,
             string entrypoint,
             string commands,
-            string framework,
             string version,
             string installationId,
             string providerRepositoryId,
             string providerBranch,
             string providerRootDirectory,
             bool providerSilentMode,
-            bool providerComments,
-            bool providerDeployments,
-            bool providerStatuses,
             List<string> providerBranches,
             List<string> providerPaths,
             string buildSpecification,
@@ -194,16 +178,12 @@ namespace Appwrite.Models
             Timeout = timeout;
             Entrypoint = entrypoint;
             Commands = commands;
-            Framework = framework;
             Version = version;
             InstallationId = installationId;
             ProviderRepositoryId = providerRepositoryId;
             ProviderBranch = providerBranch;
             ProviderRootDirectory = providerRootDirectory;
             ProviderSilentMode = providerSilentMode;
-            ProviderComments = providerComments;
-            ProviderDeployments = providerDeployments;
-            ProviderStatuses = providerStatuses;
             ProviderBranches = providerBranches;
             ProviderPaths = providerPaths;
             BuildSpecification = buildSpecification;
@@ -238,16 +218,12 @@ namespace Appwrite.Models
             timeout: Convert.ToInt64((map.ContainsKey("timeout") ? map["timeout"] : 15)),
             entrypoint: (map.ContainsKey("entrypoint") ? map["entrypoint"] : "").ToString(),
             commands: (map.ContainsKey("commands") ? map["commands"] : "").ToString(),
-            framework: (map.ContainsKey("framework") ? map["framework"] : "").ToString(),
             version: (map.ContainsKey("version") ? map["version"] : "v5").ToString(),
             installationId: (map.ContainsKey("installationId") ? map["installationId"] : "").ToString(),
             providerRepositoryId: (map.ContainsKey("providerRepositoryId") ? map["providerRepositoryId"] : "").ToString(),
             providerBranch: (map.ContainsKey("providerBranch") ? map["providerBranch"] : "").ToString(),
             providerRootDirectory: (map.ContainsKey("providerRootDirectory") ? map["providerRootDirectory"] : "").ToString(),
             providerSilentMode: (bool)(map.ContainsKey("providerSilentMode") ? map["providerSilentMode"] : false),
-            providerComments: (bool)(map.ContainsKey("providerComments") ? map["providerComments"] : true),
-            providerDeployments: (bool)(map.ContainsKey("providerDeployments") ? map["providerDeployments"] : true),
-            providerStatuses: (bool)(map.ContainsKey("providerStatuses") ? map["providerStatuses"] : true),
             providerBranches: (map.ContainsKey("providerBranches") ? map["providerBranches"] : new List<object>()).ConvertToList<string>(),
             providerPaths: (map.ContainsKey("providerPaths") ? map["providerPaths"] : new List<object>()).ConvertToList<string>(),
             buildSpecification: (map.ContainsKey("buildSpecification") ? map["buildSpecification"] : "s-1vcpu-512mb").ToString(),
@@ -281,16 +257,12 @@ namespace Appwrite.Models
             { "timeout", Timeout },
             { "entrypoint", Entrypoint },
             { "commands", Commands },
-            { "framework", Framework },
             { "version", Version },
             { "installationId", InstallationId },
             { "providerRepositoryId", ProviderRepositoryId },
             { "providerBranch", ProviderBranch },
             { "providerRootDirectory", ProviderRootDirectory },
             { "providerSilentMode", ProviderSilentMode },
-            { "providerComments", ProviderComments },
-            { "providerDeployments", ProviderDeployments },
-            { "providerStatuses", ProviderStatuses },
             { "providerBranches", ProviderBranches },
             { "providerPaths", ProviderPaths },
             { "buildSpecification", BuildSpecification },

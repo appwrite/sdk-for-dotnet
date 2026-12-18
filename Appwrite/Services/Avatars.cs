@@ -306,23 +306,20 @@ namespace Appwrite.Services
         }
 
         /// <para>
-        /// Update the profile photo of the currently authenticated user, or of the
-        /// user passed as `userId`. Setting another user's photo needs the
-        /// `users.write` scope, so only API keys and Console admins can pass `userId`.
-        /// The uploaded image takes priority over every other photo source, including
-        /// OAuth2 identity photos, Gravatar, and Libravatar. Updating an already
-        /// customized photo replaces it. The image must be at most 5MB and is sent in
-        /// a single request.
+        /// Update the profile photo of the currently authenticated user. The uploaded
+        /// image takes priority over every other photo source, including OAuth2
+        /// identity photos, Gravatar, and Libravatar. Updating an already customized
+        /// photo replaces it. The image must be at most 5MB and is sent in a single
+        /// request.
         /// </para>
         /// </summary>
-        public Task<Models.Account> UpdatePhoto(InputFile file, string? userId = null, Action<UploadProgress>? onProgress = null)
+        public Task<Models.Account> UpdatePhoto(InputFile file, Action<UploadProgress>? onProgress = null)
         {
             var apiPath = "/avatars/photo";
 
             var apiParameters = new Dictionary<string, object?>()
             {
-                { "file", file },
-                { "userId", userId }
+                { "file", file }
             };
 
             var apiHeaders = new Dictionary<string, string>()
@@ -354,21 +351,19 @@ namespace Appwrite.Services
         }
 
         /// <para>
-        /// Delete the profile photo of the currently authenticated user, or of the
-        /// user passed as `userId`, and store the built-in static placeholder in its
-        /// place. The placeholder is the user's photo from then on, so it takes
-        /// priority over every other photo source — OAuth2 identity photos,
-        /// Gravatar, Libravatar, and initials — until a new photo is uploaded with
-        /// avatars.updatePhoto.
+        /// Delete the profile photo of the currently authenticated user and store the
+        /// built-in static placeholder in its place. The placeholder is the user's
+        /// photo from then on, so it takes priority over every other photo source —
+        /// OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new
+        /// photo is uploaded with avatars.updatePhoto.
         /// </para>
         /// </summary>
-        public Task<object> DeletePhoto(string? userId = null)
+        public Task<object> DeletePhoto()
         {
             var apiPath = "/avatars/photo";
 
             var apiParameters = new Dictionary<string, object?>()
             {
-                { "userId", userId }
             };
 
             var apiHeaders = new Dictionary<string, string>()
@@ -476,132 +471,6 @@ namespace Appwrite.Services
 
             return _client.Call<byte[]>(
                 method: "GET",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!);
-
-        }
-
-        /// <para>
-        /// Returns the photo of a team: the uploaded photo (see
-        /// avatars.updateTeamPhoto), else the initials of the team name, else a
-        /// built-in static placeholder.
-        /// </para>
-        /// </summary>
-        public Task<byte[]> GetTeamPhoto(string teamId, long? width = null, long? height = null, long? quality = null, string? output = null)
-        {
-            if (teamId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"teamId\"");
-            }
-
-            var apiPath = "/avatars/teams/{teamId}/photo"
-                .Replace("{teamId}", Client.EncodePath(teamId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "width", width },
-                { "height", height },
-                { "quality", quality },
-                { "output", output }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "accept", "image/*" }
-            };
-
-
-
-            return _client.Call<byte[]>(
-                method: "GET",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!);
-
-        }
-
-        /// <para>
-        /// Update the photo of a team. Updating an already customized photo replaces
-        /// it. The image must be at most 5MB and is sent in a single request.
-        /// </para>
-        /// </summary>
-        public Task<Models.Team> UpdateTeamPhoto(string teamId, InputFile file, Action<UploadProgress>? onProgress = null)
-        {
-            if (teamId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"teamId\"");
-            }
-
-            var apiPath = "/avatars/teams/{teamId}/photo"
-                .Replace("{teamId}", Client.EncodePath(teamId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "file", file }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "multipart/form-data" },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.Team Convert(Dictionary<string, object> it)
-            {
-                return Models.Team.From(map: it);
-            }
-
-            string? idParamName = null;
-
-            var paramName = "file";
-
-            return _client.ChunkedUpload(
-                apiPath,
-                apiHeaders,
-                apiParameters,
-                Convert,
-                paramName,
-                idParamName,
-                onProgress,
-                method: "PUT");
-        }
-
-        /// <para>
-        /// Delete the photo of a team and store the built-in static placeholder in its
-        /// place. The placeholder is the team's photo from then on, so it takes
-        /// priority over the initials of the team name until a new photo is uploaded
-        /// with avatars.updateTeamPhoto.
-        /// </para>
-        /// </summary>
-        public Task<object> DeleteTeamPhoto(string teamId)
-        {
-            if (teamId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"teamId\"");
-            }
-
-            var apiPath = "/avatars/teams/{teamId}/photo"
-                .Replace("{teamId}", Client.EncodePath(teamId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "application/json" },
-                { "accept", "application/json" }
-            };
-
-
-
-            return _client.Call<object>(
-                method: "DELETE",
                 path: apiPath,
                 headers: apiHeaders,
                 parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!);

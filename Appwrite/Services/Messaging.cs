@@ -159,7 +159,7 @@ namespace Appwrite.Services
         /// Create a new push notification.
         /// </para>
         /// </summary>
-        public Task<Models.Message> CreatePush(string messageId, string? title = null, string? body = null, List<string>? topics = null, List<string>? users = null, List<string>? targets = null, object? data = null, string? action = null, string? image = null, string? icon = null, string? sound = null, string? color = null, string? tag = null, long? badge = null, bool? draft = null, string? scheduledAt = null, bool? contentAvailable = null, bool? critical = null, Appwrite.Enums.MessagePriority? priority = null, string? channelId = null, bool? mutableContent = null)
+        public Task<Models.Message> CreatePush(string messageId, string? title = null, string? body = null, List<string>? topics = null, List<string>? users = null, List<string>? targets = null, object? data = null, string? action = null, string? image = null, string? icon = null, string? sound = null, string? color = null, string? tag = null, long? badge = null, bool? draft = null, string? scheduledAt = null, bool? contentAvailable = null, bool? critical = null, Appwrite.Enums.MessagePriority? priority = null, string? channelId = null)
         {
             var apiPath = "/messaging/messages/push";
 
@@ -184,8 +184,7 @@ namespace Appwrite.Services
                 { "contentAvailable", contentAvailable },
                 { "critical", critical },
                 { "priority", priority?.Value },
-                { "channelId", channelId },
-                { "mutableContent", mutableContent }
+                { "channelId", channelId }
             };
 
             var apiHeaders = new Dictionary<string, string>()
@@ -217,7 +216,7 @@ namespace Appwrite.Services
         /// 
         /// </para>
         /// </summary>
-        public Task<Models.Message> UpdatePush(string messageId, List<string>? topics = null, List<string>? users = null, List<string>? targets = null, string? title = null, string? body = null, object? data = null, string? action = null, string? image = null, string? icon = null, string? sound = null, string? color = null, string? tag = null, long? badge = null, bool? draft = null, string? scheduledAt = null, bool? contentAvailable = null, bool? critical = null, Appwrite.Enums.MessagePriority? priority = null, string? channelId = null, bool? mutableContent = null)
+        public Task<Models.Message> UpdatePush(string messageId, List<string>? topics = null, List<string>? users = null, List<string>? targets = null, string? title = null, string? body = null, object? data = null, string? action = null, string? image = null, string? icon = null, string? sound = null, string? color = null, string? tag = null, long? badge = null, bool? draft = null, string? scheduledAt = null, bool? contentAvailable = null, bool? critical = null, Appwrite.Enums.MessagePriority? priority = null, string? channelId = null)
         {
             if (messageId == "")
             {
@@ -247,8 +246,7 @@ namespace Appwrite.Services
                 { "contentAvailable", contentAvailable },
                 { "critical", critical },
                 { "priority", priority?.Value },
-                { "channelId", channelId },
-                { "mutableContent", mutableContent }
+                { "channelId", channelId }
             };
 
             var apiHeaders = new Dictionary<string, string>()
@@ -1921,89 +1919,6 @@ namespace Appwrite.Services
                 { "name", name },
                 { "enabled", enabled },
                 { "customerId", customerId },
-                { "apiKey", apiKey },
-                { "from", @from }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "application/json" },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.Provider Convert(Dictionary<string, object> it)
-            {
-                return Models.Provider.From(map: it);
-            }
-
-            return _client.Call<Models.Provider>(
-                method: "PATCH",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
-        /// Create a new Telnyx provider.
-        /// </para>
-        /// </summary>
-        public Task<Models.Provider> CreateTelnyxProvider(string providerId, string name, string? @from = null, string? apiKey = null, bool? enabled = null)
-        {
-            var apiPath = "/messaging/providers/telnyx";
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "providerId", providerId },
-                { "name", name },
-                { "from", @from },
-                { "apiKey", apiKey },
-                { "enabled", enabled }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "content-type", "application/json" },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.Provider Convert(Dictionary<string, object> it)
-            {
-                return Models.Provider.From(map: it);
-            }
-
-            return _client.Call<Models.Provider>(
-                method: "POST",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
-        /// <para>
-        /// Update the Telnyx provider.
-        /// </para>
-        /// </summary>
-        public Task<Models.Provider> UpdateTelnyxProvider(string providerId, string? name = null, bool? enabled = null, string? apiKey = null, string? @from = null)
-        {
-            if (providerId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"providerId\"");
-            }
-
-            var apiPath = "/messaging/providers/telnyx/{providerId}"
-                .Replace("{providerId}", Client.EncodePath(providerId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "name", name },
-                { "enabled", enabled },
                 { "apiKey", apiKey },
                 { "from", @from }
             };

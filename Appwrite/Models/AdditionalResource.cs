@@ -26,9 +26,6 @@ namespace Appwrite.Models
         [JsonPropertyName("value")]
         public long Value { get; private set; }
 
-        [JsonPropertyName("multiplier")]
-        public long? Multiplier { get; private set; }
-
         [JsonPropertyName("invoiceDesc")]
         public string InvoiceDesc { get; private set; }
 
@@ -38,7 +35,6 @@ namespace Appwrite.Models
             string currency,
             double price,
             long @value,
-            long? multiplier,
             string invoiceDesc
         )
         {
@@ -47,7 +43,6 @@ namespace Appwrite.Models
             Currency = currency;
             Price = price;
             Value = @value;
-            Multiplier = multiplier;
             InvoiceDesc = invoiceDesc;
         }
 
@@ -57,9 +52,6 @@ namespace Appwrite.Models
             currency: (map.ContainsKey("currency") ? map["currency"] : "").ToString(),
             price: Convert.ToDouble((map.ContainsKey("price") ? map["price"] : 0)),
             @value: Convert.ToInt64((map.ContainsKey("value") ? map["value"] : 0)),
-            multiplier: map.TryGetValue("multiplier", out var numberRaw6) && numberRaw6 != null
-                                    ? Convert.ToInt64(numberRaw6)
-                                    : null,
             invoiceDesc: (map.ContainsKey("invoiceDesc") ? map["invoiceDesc"] : "").ToString()
         );
 
@@ -70,7 +62,6 @@ namespace Appwrite.Models
             { "currency", Currency },
             { "price", Price },
             { "value", Value },
-            { "multiplier", Multiplier },
             { "invoiceDesc", InvoiceDesc }
         };
     }

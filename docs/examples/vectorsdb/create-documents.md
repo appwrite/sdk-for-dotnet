@@ -13,15 +13,20 @@ VectorsDB vectorsDB = new VectorsDB(client);
 Appwrite.Models.DocumentList result = await vectorsDB.CreateDocuments(
     databaseId: "<DATABASE_ID>",
     collectionId: "<COLLECTION_ID>",
-    documents: new List<object>
-    {
-        new Dictionary<string, object>
-        {
-            { "$id", "example1" },
-            { "embeddings", new List<object> { 0.12, -0.55, 0.88, 1.02 } },
-            { "metadata", new Dictionary<string, object> { { "name", "First document" } } }
-        }
-    },
+    documents: [
+	    {
+	        "$id": "example1",
+	        "embeddings": [
+	            0.12,
+	            -0.55,
+	            0.88,
+	            1.02
+	        ],
+	        "metadata": {
+	            "name": "First document"
+	        }
+	    }
+	],
     transactionId: "<TRANSACTION_ID>" // optional
 );
 

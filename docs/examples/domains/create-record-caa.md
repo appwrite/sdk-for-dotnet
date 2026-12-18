@@ -14,7 +14,7 @@ Appwrite.Models.DnsRecord result = await domains.CreateRecordCAA(
     domainId: "<DOMAIN_ID>",
     name: "",
     @value: "",
-    ttl: 1, // optional
+    ttl: 1,
     comment: "<COMMENT>" // optional
 );
 

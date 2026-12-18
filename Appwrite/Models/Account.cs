@@ -83,12 +83,6 @@ namespace Appwrite.Models
         [JsonPropertyName("impersonatorUserId")]
         public string? ImpersonatorUserId { get; private set; }
 
-        [JsonPropertyName("paymentMethod")]
-        public string? PaymentMethod { get; private set; }
-
-        [JsonPropertyName("paymentMethods")]
-        public List<PaymentMethod>? PaymentMethods { get; private set; }
-
         public Account(
             string id,
             string createdAt,
@@ -113,9 +107,7 @@ namespace Appwrite.Models
             List<Target> targets,
             string accessedAt,
             bool? impersonator,
-            string? impersonatorUserId,
-            string? paymentMethod,
-            List<PaymentMethod>? paymentMethods
+            string? impersonatorUserId
         )
         {
             Id = id;
@@ -142,8 +134,6 @@ namespace Appwrite.Models
             AccessedAt = accessedAt;
             Impersonator = impersonator;
             ImpersonatorUserId = impersonatorUserId;
-            PaymentMethod = paymentMethod;
-            PaymentMethods = paymentMethods;
         }
 
         public static Account From(Dictionary<string, object> map) => new Account(
@@ -182,11 +172,7 @@ namespace Appwrite.Models
             impersonator: map.TryGetValue("impersonator", out var boolRaw23) && boolRaw23 != null
                                         ? (bool?)boolRaw23
                                         : null,
-            impersonatorUserId: map.TryGetValue("impersonatorUserId", out var impersonatorUserId) ? impersonatorUserId?.ToString() : null,
-            paymentMethod: map.TryGetValue("paymentMethod", out var paymentMethod) ? paymentMethod?.ToString() : null,
-            paymentMethods: map.TryGetValue("paymentMethods", out var arrayRaw26) && arrayRaw26 != null
-                                    ? arrayRaw26.ConvertToList<Dictionary<string, object>>().Select(it => Appwrite.Models.PaymentMethod.From(map: it)).ToList()
-                                    : null
+            impersonatorUserId: map.TryGetValue("impersonatorUserId", out var impersonatorUserId) ? impersonatorUserId?.ToString() : null
         );
 
         public Dictionary<string, object?> ToMap() => new Dictionary<string, object?>()
@@ -214,9 +200,7 @@ namespace Appwrite.Models
             { "targets", Targets?.Select(it => it.ToMap()).ToList() },
             { "accessedAt", AccessedAt },
             { "impersonator", Impersonator },
-            { "impersonatorUserId", ImpersonatorUserId },
-            { "paymentMethod", PaymentMethod },
-            { "paymentMethods", PaymentMethods?.Select(it => it.ToMap()).ToList() }
+            { "impersonatorUserId", ImpersonatorUserId }
         };
     }
 }

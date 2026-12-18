@@ -11,8 +11,7 @@ Client client = new Client()
 Locale locale = new Locale(client);
 
 Appwrite.Models.CountryList result = await locale.ListCountriesEU(
-    total: false, // optional
-    queries: new List<string>() // optional
+    total: false // optional
 );
 
 ```

@@ -86,9 +86,6 @@ namespace Appwrite.Models
         [JsonPropertyName("installationRedirectUrl")]
         public string InstallationRedirectUrl { get; private set; }
 
-        [JsonPropertyName("installs")]
-        public long Installs { get; private set; }
-
         [JsonPropertyName("secrets")]
         public List<AppSecret> Secrets { get; private set; }
 
@@ -118,7 +115,6 @@ namespace Appwrite.Models
             string userId,
             List<string> installationScopes,
             string installationRedirectUrl,
-            long installs,
             List<AppSecret> secrets
         )
         {
@@ -147,7 +143,6 @@ namespace Appwrite.Models
             UserId = userId;
             InstallationScopes = installationScopes;
             InstallationRedirectUrl = installationRedirectUrl;
-            Installs = installs;
             Secrets = secrets;
         }
 
@@ -177,7 +172,6 @@ namespace Appwrite.Models
             userId: (map.ContainsKey("userId") ? map["userId"] : "").ToString(),
             installationScopes: (map.ContainsKey("installationScopes") ? map["installationScopes"] : new List<object>()).ConvertToList<string>(),
             installationRedirectUrl: (map.ContainsKey("installationRedirectUrl") ? map["installationRedirectUrl"] : "").ToString(),
-            installs: Convert.ToInt64((map.ContainsKey("installs") ? map["installs"] : 0)),
             secrets: (map.ContainsKey("secrets") ? map["secrets"] : new List<object>()).ConvertToList<Dictionary<string, object>>().Select(it => Appwrite.Models.AppSecret.From(map: it)).ToList()
         );
 
@@ -208,7 +202,6 @@ namespace Appwrite.Models
             { "userId", UserId },
             { "installationScopes", InstallationScopes },
             { "installationRedirectUrl", InstallationRedirectUrl },
-            { "installs", Installs },
             { "secrets", Secrets?.Select(it => it.ToMap()).ToList() }
         };
     }

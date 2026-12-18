@@ -18,11 +18,9 @@ namespace Appwrite.Enums
         public static ProjectOAuthProviderId Auth0 => new ProjectOAuthProviderId("auth0");
         public static ProjectOAuthProviderId Authentik => new ProjectOAuthProviderId("authentik");
         public static ProjectOAuthProviderId Autodesk => new ProjectOAuthProviderId("autodesk");
-        public static ProjectOAuthProviderId Bird => new ProjectOAuthProviderId("bird");
         public static ProjectOAuthProviderId Bitbucket => new ProjectOAuthProviderId("bitbucket");
         public static ProjectOAuthProviderId Bitly => new ProjectOAuthProviderId("bitly");
         public static ProjectOAuthProviderId Box => new ProjectOAuthProviderId("box");
-        public static ProjectOAuthProviderId Clerk => new ProjectOAuthProviderId("clerk");
         public static ProjectOAuthProviderId Cloudflare => new ProjectOAuthProviderId("cloudflare");
         public static ProjectOAuthProviderId Dailymotion => new ProjectOAuthProviderId("dailymotion");
         public static ProjectOAuthProviderId Discord => new ProjectOAuthProviderId("discord");
@@ -62,7 +60,6 @@ namespace Appwrite.Enums
         public static ProjectOAuthProviderId Spotify => new ProjectOAuthProviderId("spotify");
         public static ProjectOAuthProviderId Strava => new ProjectOAuthProviderId("strava");
         public static ProjectOAuthProviderId Stripe => new ProjectOAuthProviderId("stripe");
-        public static ProjectOAuthProviderId Supabase => new ProjectOAuthProviderId("supabase");
         public static ProjectOAuthProviderId Tiktok => new ProjectOAuthProviderId("tiktok");
         public static ProjectOAuthProviderId Tradeshift => new ProjectOAuthProviderId("tradeshift");
         public static ProjectOAuthProviderId TradeshiftBox => new ProjectOAuthProviderId("tradeshiftBox");

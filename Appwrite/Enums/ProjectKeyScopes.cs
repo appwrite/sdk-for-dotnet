@@ -145,16 +145,6 @@ namespace Appwrite.Enums
         public static ProjectKeyScopes Oauth2Read => new ProjectKeyScopes("oauth2.read");
         public static ProjectKeyScopes Oauth2Write => new ProjectKeyScopes("oauth2.write");
         public static ProjectKeyScopes Oauth2Introspect => new ProjectKeyScopes("oauth2.introspect");
-        public static ProjectKeyScopes AiGenerationsRead => new ProjectKeyScopes("ai.generations.read");
-        public static ProjectKeyScopes AiGenerationsWrite => new ProjectKeyScopes("ai.generations.write");
-        public static ProjectKeyScopes AiGuardrailsRead => new ProjectKeyScopes("ai.guardrails.read");
-        public static ProjectKeyScopes AiGuardrailsWrite => new ProjectKeyScopes("ai.guardrails.write");
-        public static ProjectKeyScopes AiProvidersRead => new ProjectKeyScopes("ai.providers.read");
-        public static ProjectKeyScopes AiProvidersWrite => new ProjectKeyScopes("ai.providers.write");
-        public static ProjectKeyScopes GatewayProvidersRead => new ProjectKeyScopes("gateway.providers.read");
-        public static ProjectKeyScopes GatewayProvidersWrite => new ProjectKeyScopes("gateway.providers.write");
-        public static ProjectKeyScopes SandboxesRead => new ProjectKeyScopes("sandboxes.read");
-        public static ProjectKeyScopes SandboxesWrite => new ProjectKeyScopes("sandboxes.write");
         public static ProjectKeyScopes AnalyticsRead => new ProjectKeyScopes("analytics.read");
         public static ProjectKeyScopes AnalyticsWrite => new ProjectKeyScopes("analytics.write");
     }

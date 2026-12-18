@@ -44,9 +44,6 @@ namespace Appwrite.Enums
         public static Runtime PythonMl311 => new Runtime("python-ml-3.11");
         public static Runtime PythonMl312 => new Runtime("python-ml-3.12");
         public static Runtime PythonMl313 => new Runtime("python-ml-3.13");
-        public static Runtime Deno121 => new Runtime("deno-1.21");
-        public static Runtime Deno124 => new Runtime("deno-1.24");
-        public static Runtime Deno135 => new Runtime("deno-1.35");
         public static Runtime Deno140 => new Runtime("deno-1.40");
         public static Runtime Deno146 => new Runtime("deno-1.46");
         public static Runtime Deno20 => new Runtime("deno-2.0");
@@ -72,7 +69,6 @@ namespace Appwrite.Enums
         public static Runtime Dotnet70 => new Runtime("dotnet-7.0");
         public static Runtime Dotnet80 => new Runtime("dotnet-8.0");
         public static Runtime Dotnet10 => new Runtime("dotnet-10");
-        public static Runtime Dotnet11 => new Runtime("dotnet-11");
         public static Runtime Java80 => new Runtime("java-8.0");
         public static Runtime Java110 => new Runtime("java-11.0");
         public static Runtime Java170 => new Runtime("java-17.0");
@@ -80,7 +76,6 @@ namespace Appwrite.Enums
         public static Runtime Java210 => new Runtime("java-21.0");
         public static Runtime Java22 => new Runtime("java-22");
         public static Runtime Java25 => new Runtime("java-25");
-        public static Runtime Java27 => new Runtime("java-27");
         public static Runtime Swift55 => new Runtime("swift-5.5");
         public static Runtime Swift58 => new Runtime("swift-5.8");
         public static Runtime Swift59 => new Runtime("swift-5.9");
@@ -91,7 +86,6 @@ namespace Appwrite.Enums
         public static Runtime Kotlin19 => new Runtime("kotlin-1.9");
         public static Runtime Kotlin20 => new Runtime("kotlin-2.0");
         public static Runtime Kotlin23 => new Runtime("kotlin-2.3");
-        public static Runtime Kotlin25 => new Runtime("kotlin-2.5");
         public static Runtime Cpp17 => new Runtime("cpp-17");
         public static Runtime Cpp20 => new Runtime("cpp-20");
         public static Runtime Bun10 => new Runtime("bun-1.0");

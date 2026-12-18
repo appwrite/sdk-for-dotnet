@@ -941,47 +941,5 @@ namespace Appwrite.Services
 
         }
 
-        /// <para>
-        /// Get the installation and authorized-user history of an application you
-        /// manage. Totals are the latest counts; each period carries the count at its
-        /// end, and a period with no new sample repeats the one before it.
-        /// </para>
-        /// </summary>
-        public Task<Models.UsageApp> GetUsage(string appId, Appwrite.Enums.UsageRange? range = null)
-        {
-            if (appId == "")
-            {
-                throw new AppwriteException("Missing required parameter: \"appId\"");
-            }
-
-            var apiPath = "/apps/{appId}/usage"
-                .Replace("{appId}", Client.EncodePath(appId));
-
-            var apiParameters = new Dictionary<string, object?>()
-            {
-                { "range", range?.Value }
-            };
-
-            var apiHeaders = new Dictionary<string, string>()
-            {
-                { "X-Appwrite-Project", _client.GetConfig("project") },
-                { "accept", "application/json" }
-            };
-
-
-            static Models.UsageApp Convert(Dictionary<string, object> it)
-            {
-                return Models.UsageApp.From(map: it);
-            }
-
-            return _client.Call<Models.UsageApp>(
-                method: "GET",
-                path: apiPath,
-                headers: apiHeaders,
-                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
-                convert: Convert);
-
-        }
-
     }
 }

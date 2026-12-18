@@ -17,7 +17,7 @@ Appwrite.Models.Bucket result = await storage.CreateBucket(
     permissions: new List<string> { Permission.Read(Role.Any()) }, // optional
     fileSecurity: false, // optional
     enabled: false, // optional
-    maximumFileSize: 0, // optional
+    maximumFileSize: 1, // optional
     allowedFileExtensions: new List<string>(), // optional
     compression: Compression.None, // optional
     encryption: false, // optional

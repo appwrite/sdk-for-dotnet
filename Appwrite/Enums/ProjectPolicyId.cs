@@ -31,6 +31,5 @@ namespace Appwrite.Enums
         public static ProjectPolicyId DenyRealtimeGuests => new ProjectPolicyId("deny-realtime-guests");
         public static ProjectPolicyId Passkey => new ProjectPolicyId("passkey");
         public static ProjectPolicyId AccountDevices => new ProjectPolicyId("account-devices");
-        public static ProjectPolicyId AiData => new ProjectPolicyId("ai-data");
     }
 }

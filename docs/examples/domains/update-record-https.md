@@ -15,7 +15,7 @@ Appwrite.Models.DnsRecord result = await domains.UpdateRecordHTTPS(
     recordId: "<RECORD_ID>",
     name: "",
     @value: "<VALUE>",
-    ttl: 1, // optional
+    ttl: 1,
     comment: "<COMMENT>" // optional
 );
 

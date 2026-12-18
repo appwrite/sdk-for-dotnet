@@ -62,9 +62,6 @@ namespace Appwrite.Models
         [JsonPropertyName("buildDuration")]
         public long BuildDuration { get; private set; }
 
-        [JsonPropertyName("buildStartedAt")]
-        public string? BuildStartedAt { get; private set; }
-
         [JsonPropertyName("providerRepositoryName")]
         public string ProviderRepositoryName { get; private set; }
 
@@ -113,7 +110,6 @@ namespace Appwrite.Models
             Appwrite.Enums.DeploymentStatus status,
             string buildLogs,
             long buildDuration,
-            string? buildStartedAt,
             string providerRepositoryName,
             string providerRepositoryOwner,
             string providerRepositoryUrl,
@@ -143,7 +139,6 @@ namespace Appwrite.Models
             Status = status;
             BuildLogs = buildLogs;
             BuildDuration = buildDuration;
-            BuildStartedAt = buildStartedAt;
             ProviderRepositoryName = providerRepositoryName;
             ProviderRepositoryOwner = providerRepositoryOwner;
             ProviderRepositoryUrl = providerRepositoryUrl;
@@ -174,7 +169,6 @@ namespace Appwrite.Models
             status: new Appwrite.Enums.DeploymentStatus(map["status"].ToString()!),
             buildLogs: (map.ContainsKey("buildLogs") ? map["buildLogs"] : "").ToString(),
             buildDuration: Convert.ToInt64((map.ContainsKey("buildDuration") ? map["buildDuration"] : 0)),
-            buildStartedAt: map.TryGetValue("buildStartedAt", out var buildStartedAt) ? buildStartedAt?.ToString() : null,
             providerRepositoryName: (map.ContainsKey("providerRepositoryName") ? map["providerRepositoryName"] : "").ToString(),
             providerRepositoryOwner: (map.ContainsKey("providerRepositoryOwner") ? map["providerRepositoryOwner"] : "").ToString(),
             providerRepositoryUrl: (map.ContainsKey("providerRepositoryUrl") ? map["providerRepositoryUrl"] : "").ToString(),
@@ -206,7 +200,6 @@ namespace Appwrite.Models
             { "status", Status.Value },
             { "buildLogs", BuildLogs },
             { "buildDuration", BuildDuration },
-            { "buildStartedAt", BuildStartedAt },
             { "providerRepositoryName", ProviderRepositoryName },
             { "providerRepositoryOwner", ProviderRepositoryOwner },
             { "providerRepositoryUrl", ProviderRepositoryUrl },

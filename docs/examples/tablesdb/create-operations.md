@@ -12,17 +12,17 @@ TablesDB tablesDB = new TablesDB(client);
 
 Appwrite.Models.Transaction result = await tablesDB.CreateOperations(
     transactionId: "<TRANSACTION_ID>",
-    operations: new List<object>
-    {
-        new Dictionary<string, object>
-        {
-            { "action", "create" },
-            { "databaseId", "<DATABASE_ID>" },
-            { "tableId", "<TABLE_ID>" },
-            { "rowId", "<ROW_ID>" },
-            { "data", new Dictionary<string, object> { { "name", "Walter O'Brien" } } }
-        }
-    } // optional
+    operations: [
+	    {
+	        "action": "create",
+	        "databaseId": "<DATABASE_ID>",
+	        "tableId": "<TABLE_ID>",
+	        "rowId": "<ROW_ID>",
+	        "data": {
+	            "name": "Walter O'Brien"
+	        }
+	    }
+	] // optional
 );
 
 ```
