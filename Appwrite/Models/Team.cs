@@ -29,13 +29,17 @@ namespace Appwrite.Models
         [JsonPropertyName("prefs")]
         public Preferences Prefs { get; private set; }
 
+        [JsonPropertyName("ssoRequired")]
+        public bool SsoRequired { get; private set; }
+
         public Team(
             string id,
             string createdAt,
             string updatedAt,
             string name,
             long total,
-            Preferences prefs
+            Preferences prefs,
+            bool ssoRequired
         )
         {
             Id = id;
@@ -44,6 +48,7 @@ namespace Appwrite.Models
             Name = name;
             Total = total;
             Prefs = prefs;
+            SsoRequired = ssoRequired;
         }
 
         public static Team From(Dictionary<string, object> map) => new Team(
@@ -52,7 +57,8 @@ namespace Appwrite.Models
             updatedAt: (map.ContainsKey("$updatedAt") ? map["$updatedAt"] : "").ToString(),
             name: (map.ContainsKey("name") ? map["name"] : "").ToString(),
             total: Convert.ToInt64((map.ContainsKey("total") ? map["total"] : 0)),
-            prefs: Appwrite.Models.Preferences.From(map: map["prefs"] is JsonElement jsonObj6 ? jsonObj6.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)map["prefs"])
+            prefs: Appwrite.Models.Preferences.From(map: map["prefs"] is JsonElement jsonObj6 ? jsonObj6.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)map["prefs"]),
+            ssoRequired: (bool)(map.ContainsKey("ssoRequired") ? map["ssoRequired"] : false)
         );
 
         public Dictionary<string, object?> ToMap() => new Dictionary<string, object?>()
@@ -62,7 +68,8 @@ namespace Appwrite.Models
             { "$updatedAt", UpdatedAt },
             { "name", Name },
             { "total", Total },
-            { "prefs", Prefs?.ToMap() }
+            { "prefs", Prefs?.ToMap() },
+            { "ssoRequired", SsoRequired }
         };
     }
 }

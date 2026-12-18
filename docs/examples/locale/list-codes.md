@@ -11,7 +11,8 @@ Client client = new Client()
 Locale locale = new Locale(client);
 
 Appwrite.Models.LocaleCodeList result = await locale.ListCodes(
-    total: false // optional
+    total: false, // optional
+    queries: new List<string>() // optional
 );
 
 ```

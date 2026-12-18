@@ -31,7 +31,8 @@ Appwrite.Models.Message result = await messaging.CreatePush(
     contentAvailable: false, // optional
     critical: false, // optional
     priority: MessagePriority.Normal, // optional
-    channelId: "<CHANNEL_ID>" // optional
+    channelId: "<CHANNEL_ID>", // optional
+    mutableContent: false // optional
 );
 
 ```

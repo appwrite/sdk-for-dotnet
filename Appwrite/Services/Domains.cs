@@ -54,6 +54,16 @@ namespace Appwrite.Services
         /// Create a new domain. Before creating a domain, you need to ensure that your
         /// DNS provider is properly configured. After creating the domain, you can use
         /// the verification endpoint to check if the domain is ready to be used.
+        /// 
+        /// If another organization already holds the domain, prove that you control
+        /// its DNS by adding the TXT record at `_appwrite.<domain>` the
+        /// `domain_claim_required` error names, then create the domain again: it moves
+        /// to your organization, and the other organization's domain and its DNS
+        /// records are deleted. Its value names your organization and the generation
+        /// of it the claim is for, so a record left behind by a deleted organization
+        /// claims nothing; remove the record once the domain has moved. A domain
+        /// registered through Appwrite by another organization cannot be claimed this
+        /// way.
         /// </para>
         /// </summary>
         public Task<Models.XDomain> Create(string teamId, string domain)
@@ -820,6 +830,89 @@ namespace Appwrite.Services
         }
 
         /// <para>
+        /// Get whether the registrant's contact details are hidden in the public WHOIS
+        /// record of a domain registered with Appwrite.
+        /// </para>
+        /// </summary>
+        public Task<Models.DomainPrivacy> GetPrivacy(string domainId)
+        {
+            if (domainId == "")
+            {
+                throw new AppwriteException("Missing required parameter: \"domainId\"");
+            }
+
+            var apiPath = "/domains/{domainId}/privacy"
+                .Replace("{domainId}", Client.EncodePath(domainId));
+
+            var apiParameters = new Dictionary<string, object?>()
+            {
+            };
+
+            var apiHeaders = new Dictionary<string, string>()
+            {
+                { "X-Appwrite-Project", _client.GetConfig("project") },
+                { "accept", "application/json" }
+            };
+
+
+            static Models.DomainPrivacy Convert(Dictionary<string, object> it)
+            {
+                return Models.DomainPrivacy.From(map: it);
+            }
+
+            return _client.Call<Models.DomainPrivacy>(
+                method: "GET",
+                path: apiPath,
+                headers: apiHeaders,
+                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
+                convert: Convert);
+
+        }
+
+        /// <para>
+        /// Hide or show the registrant's contact details in the public WHOIS record of
+        /// a domain registered with Appwrite. New domains have privacy enabled
+        /// wherever their extension supports it.
+        /// </para>
+        /// </summary>
+        public Task<Models.DomainPrivacy> UpdatePrivacy(string domainId, bool enabled)
+        {
+            if (domainId == "")
+            {
+                throw new AppwriteException("Missing required parameter: \"domainId\"");
+            }
+
+            var apiPath = "/domains/{domainId}/privacy"
+                .Replace("{domainId}", Client.EncodePath(domainId));
+
+            var apiParameters = new Dictionary<string, object?>()
+            {
+                { "enabled", enabled }
+            };
+
+            var apiHeaders = new Dictionary<string, string>()
+            {
+                { "X-Appwrite-Project", _client.GetConfig("project") },
+                { "content-type", "application/json" },
+                { "accept", "application/json" }
+            };
+
+
+            static Models.DomainPrivacy Convert(Dictionary<string, object> it)
+            {
+                return Models.DomainPrivacy.From(map: it);
+            }
+
+            return _client.Call<Models.DomainPrivacy>(
+                method: "PATCH",
+                path: apiPath,
+                headers: apiHeaders,
+                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
+                convert: Convert);
+
+        }
+
+        /// <para>
         /// List DNS records for a given domain. You can use this endpoint to list all
         /// the DNS records
         /// associated with your domain.
@@ -868,7 +961,7 @@ namespace Appwrite.Services
         /// to an IPv4 address. The record value should be a valid IPv4 address.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordA(string domainId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordA(string domainId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -916,7 +1009,7 @@ namespace Appwrite.Services
         /// and optional comment.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordA(string domainId, string recordId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordA(string domainId, string recordId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -969,7 +1062,7 @@ namespace Appwrite.Services
         /// address.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordAAAA(string domainId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordAAAA(string domainId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1017,7 +1110,7 @@ namespace Appwrite.Services
         /// TTL, and optional comment.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordAAAA(string domainId, string recordId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordAAAA(string domainId, string recordId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1071,7 +1164,7 @@ namespace Appwrite.Services
         /// map your domain to a target domain that may change its IP address.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordAlias(string domainId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordAlias(string domainId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1122,7 +1215,7 @@ namespace Appwrite.Services
         /// It provides a way to map one domain name to another.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordAlias(string domainId, string recordId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordAlias(string domainId, string recordId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1175,7 +1268,7 @@ namespace Appwrite.Services
         /// your domain.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordCAA(string domainId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordCAA(string domainId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1223,7 +1316,7 @@ namespace Appwrite.Services
         /// for a domain.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordCAA(string domainId, string recordId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordCAA(string domainId, string recordId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1279,7 +1372,7 @@ namespace Appwrite.Services
         /// to 'example.wordpress.com'.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordCNAME(string domainId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordCNAME(string domainId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1323,7 +1416,7 @@ namespace Appwrite.Services
         /// Update an existing CNAME record for the given domain.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordCNAME(string domainId, string recordId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordCNAME(string domainId, string recordId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1375,7 +1468,7 @@ namespace Appwrite.Services
         /// settings for your domain, enabling secure communication over SSL/TLS.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordHTTPS(string domainId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordHTTPS(string domainId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1423,7 +1516,7 @@ namespace Appwrite.Services
         /// target value, TTL, and optional comment.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordHTTPS(string domainId, string recordId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordHTTPS(string domainId, string recordId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1479,7 +1572,7 @@ namespace Appwrite.Services
         /// higher priority.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordMX(string domainId, string name, string @value, long ttl, long priority, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordMX(string domainId, string name, string @value, long? ttl = null, long? priority = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1524,7 +1617,7 @@ namespace Appwrite.Services
         /// Update an existing MX record for the given domain.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordMX(string domainId, string recordId, string name, string @value, long ttl, long priority, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordMX(string domainId, string recordId, string name, string @value, long? ttl = null, long? priority = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1578,7 +1671,7 @@ namespace Appwrite.Services
         /// NS records.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordNS(string domainId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordNS(string domainId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1628,7 +1721,7 @@ namespace Appwrite.Services
         /// for better record management.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordNS(string domainId, string recordId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordNS(string domainId, string recordId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1682,7 +1775,7 @@ namespace Appwrite.Services
         /// handles a specific service like SIP or XMPP for the domain.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordSRV(string domainId, string name, string @value, long ttl, long priority, long weight, long port, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordSRV(string domainId, string name, string @value, long? ttl = null, long? priority = null, long? weight = null, long? port = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1726,23 +1819,12 @@ namespace Appwrite.Services
         }
 
         /// <para>
-        /// Update an existing SRV record for the given domain.
-        ///     
-        /// Required parameters:
-        /// - domainId: Domain unique ID
-        /// - recordId: DNS record unique ID
-        /// - name: Record name (service name)
-        /// - value: Target hostname for this SRV record
-        /// - ttl: Time to live, in seconds
-        /// - priority: Record priority
-        /// - weight: Record weight
-        /// - port: Port number for the service
-        ///     
-        /// Optional parameters:
-        /// - comment: A comment for this record
+        /// Update an existing SRV record for the given domain. Provide the service
+        /// name and target hostname. If omitted, TTL defaults to 3600 seconds.
+        /// Priority, weight and port each default to 0.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordSRV(string domainId, string recordId, string name, string @value, long ttl, long priority, long weight, long port, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordSRV(string domainId, string recordId, string name, string @value, long? ttl = null, long? priority = null, long? weight = null, long? port = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1797,7 +1879,7 @@ namespace Appwrite.Services
         /// verification records, SPF records, or DKIM records.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> CreateRecordTXT(string domainId, string name, long ttl, string? @value = null, string? comment = null)
+        public Task<Models.DnsRecord> CreateRecordTXT(string domainId, string name, string? @value = null, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1846,7 +1928,7 @@ namespace Appwrite.Services
         /// an optional comment.
         /// </para>
         /// </summary>
-        public Task<Models.DnsRecord> UpdateRecordTXT(string domainId, string recordId, string name, string @value, long ttl, string? comment = null)
+        public Task<Models.DnsRecord> UpdateRecordTXT(string domainId, string recordId, string name, string @value, long? ttl = null, string? comment = null)
         {
             if (domainId == "")
             {
@@ -1980,6 +2062,45 @@ namespace Appwrite.Services
 
             return _client.Call<object>(
                 method: "DELETE",
+                path: apiPath,
+                headers: apiHeaders,
+                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!);
+
+        }
+
+        /// <para>
+        /// Send the registrant verification email of a domain again. The registrant
+        /// has to open the link in it
+        /// by the domain's `registrantVerificationDeadline`, or the domain can be
+        /// suspended. An email can be
+        /// sent once every 15 minutes.
+        /// </para>
+        /// </summary>
+        public Task<object> CreateRegistrantVerification(string domainId)
+        {
+            if (domainId == "")
+            {
+                throw new AppwriteException("Missing required parameter: \"domainId\"");
+            }
+
+            var apiPath = "/domains/{domainId}/registrant/verification"
+                .Replace("{domainId}", Client.EncodePath(domainId));
+
+            var apiParameters = new Dictionary<string, object?>()
+            {
+            };
+
+            var apiHeaders = new Dictionary<string, string>()
+            {
+                { "X-Appwrite-Project", _client.GetConfig("project") },
+                { "content-type", "application/json" },
+                { "accept", "application/json" }
+            };
+
+
+
+            return _client.Call<object>(
+                method: "POST",
                 path: apiPath,
                 headers: apiHeaders,
                 parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!);

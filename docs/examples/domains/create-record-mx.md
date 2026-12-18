@@ -14,8 +14,8 @@ Appwrite.Models.DnsRecord result = await domains.CreateRecordMX(
     domainId: "<DOMAIN_ID>",
     name: "",
     @value: "<VALUE>",
-    ttl: 1,
-    priority: 0,
+    ttl: 1, // optional
+    priority: 0, // optional
     comment: "<COMMENT>" // optional
 );
 

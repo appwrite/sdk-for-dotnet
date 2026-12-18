@@ -13,7 +13,9 @@ TablesDB tablesDB = new TablesDB(client);
 await tablesDB.DeleteRows(
     databaseId: "<DATABASE_ID>",
     tableId: "<TABLE_ID>",
-    queries: ["{\"method\":\"equal\", \"attribute\":\"$id\", \"values\":[\"<ROW_ID>\"]}"], // optional
+    queries: new List<string> {
+        Query.Equal("$id", "<ROW_ID>")
+    }, // optional
     transactionId: "<TRANSACTION_ID>" // optional
 );
 

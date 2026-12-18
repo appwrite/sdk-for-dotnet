@@ -11,7 +11,8 @@ Client client = new Client()
 Avatars avatars = new Avatars(client);
 
 Appwrite.Models.Account result = await avatars.UpdatePhoto(
-    file: InputFile.FromPath("./path-to-files/image.jpg")
+    file: InputFile.FromPath("./path-to-files/image.jpg"),
+    userId: "<USER_ID>" // optional
 );
 
 ```

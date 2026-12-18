@@ -35,7 +35,11 @@ Appwrite.Models.Function result = await functions.Create(
     runtimeSpecification: "s-1vcpu-512mb", // optional
     deploymentRetention: 0, // optional
     interval: 0, // optional
-    description: "<DESCRIPTION>" // optional
+    description: "<DESCRIPTION>", // optional
+    providerComments: false, // optional
+    providerDeployments: false, // optional
+    providerStatuses: false, // optional
+    framework: null // optional
 );
 
 ```

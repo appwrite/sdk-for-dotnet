@@ -10,7 +10,9 @@ Client client = new Client()
 
 Videos videos = new Videos(client);
 
-Appwrite.Models.VideoCodecList result = await videos.ListCodecs();
-
+Appwrite.Models.VideoCodecList result = await videos.ListCodecs(
+    queries: new List<string>(), // optional
+    total: false // optional
+);
 
 ```

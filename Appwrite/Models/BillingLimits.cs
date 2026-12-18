@@ -29,6 +29,9 @@ namespace Appwrite.Models
         [JsonPropertyName("imageTransformations")]
         public long? ImageTransformations { get; private set; }
 
+        [JsonPropertyName("reviewCredits")]
+        public long? ReviewCredits { get; private set; }
+
         [JsonPropertyName("authPhone")]
         public long? AuthPhone { get; private set; }
 
@@ -42,6 +45,7 @@ namespace Appwrite.Models
             long? executions,
             long? gBHours,
             long? imageTransformations,
+            long? reviewCredits,
             long? authPhone,
             long? budgetLimit
         )
@@ -52,6 +56,7 @@ namespace Appwrite.Models
             Executions = executions;
             GBHours = gBHours;
             ImageTransformations = imageTransformations;
+            ReviewCredits = reviewCredits;
             AuthPhone = authPhone;
             BudgetLimit = budgetLimit;
         }
@@ -75,11 +80,14 @@ namespace Appwrite.Models
             imageTransformations: map.TryGetValue("imageTransformations", out var numberRaw6) && numberRaw6 != null
                                     ? Convert.ToInt64(numberRaw6)
                                     : null,
-            authPhone: map.TryGetValue("authPhone", out var numberRaw7) && numberRaw7 != null
+            reviewCredits: map.TryGetValue("reviewCredits", out var numberRaw7) && numberRaw7 != null
                                     ? Convert.ToInt64(numberRaw7)
                                     : null,
-            budgetLimit: map.TryGetValue("budgetLimit", out var numberRaw8) && numberRaw8 != null
+            authPhone: map.TryGetValue("authPhone", out var numberRaw8) && numberRaw8 != null
                                     ? Convert.ToInt64(numberRaw8)
+                                    : null,
+            budgetLimit: map.TryGetValue("budgetLimit", out var numberRaw9) && numberRaw9 != null
+                                    ? Convert.ToInt64(numberRaw9)
                                     : null
         );
 
@@ -91,6 +99,7 @@ namespace Appwrite.Models
             { "executions", Executions },
             { "GBHours", GBHours },
             { "imageTransformations", ImageTransformations },
+            { "reviewCredits", ReviewCredits },
             { "authPhone", AuthPhone },
             { "budgetLimit", BudgetLimit }
         };

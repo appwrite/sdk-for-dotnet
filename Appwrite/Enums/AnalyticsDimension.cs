@@ -37,5 +37,6 @@ namespace Appwrite.Enums
         public static AnalyticsDimension UserId => new AnalyticsDimension("userId");
         public static AnalyticsDimension EventName => new AnalyticsDimension("eventName");
         public static AnalyticsDimension Props => new AnalyticsDimension("props");
+        public static AnalyticsDimension Goal => new AnalyticsDimension("goal");
     }
 }

@@ -569,11 +569,11 @@ namespace Appwrite.Services
         /// Start migrating a serverless TablesDB database onto a dedicated MySQL
         /// compute. Data is copied to the target while the source stays live. Reads
         /// continue throughout. Row writes are held for up to a few seconds while
-        /// routing switches to the dedicated compute; a write the switch has not
-        /// absorbed within that hold is refused with `database_migration_cutover` and
-        /// can be retried. Schema changes (tables, columns, indexes) are refused from
-        /// creation until the cutover completes, and resume once the migration is
-        /// `soaking`.
+        /// routing switches to the dedicated compute and are never refused; a write
+        /// the switch has not absorbed within that hold proceeds and is carried across
+        /// to the dedicated compute. Schema changes (tables, columns, indexes) are
+        /// refused from creation until the cutover completes, and resume once the
+        /// migration is `soaking`.
         /// </para>
         /// </summary>
         public Task<Models.DatabaseMigration> CreateMigration(string databaseId, string specification, bool? autoCutover = null)
@@ -706,10 +706,10 @@ namespace Appwrite.Services
         /// applies to a migration created with `autoCutover` disabled, which waits at
         /// `ready_to_cutover` until this is called. The routing flip happens shortly
         /// after this returns. Reads are unaffected; row writes are held for up to a
-        /// few seconds while it lands, and a write the flip has not absorbed within
-        /// that hold is refused with `database_migration_cutover` and can be retried.
-        /// One call buys one attempt: a cutover that fails a check returns the
-        /// migration to `verifying` and parks it again, so call this once more to
+        /// few seconds while it lands and are never refused; a write the flip has not
+        /// absorbed within that hold proceeds and is carried across to the dedicated
+        /// compute. One call buys one attempt: a cutover that fails a check returns
+        /// the migration to `verifying` and parks it again, so call this once more to
         /// retry.
         /// </para>
         /// </summary>
@@ -3383,6 +3383,11 @@ namespace Appwrite.Services
         /// Type can be `key`, `fulltext`, `unique`, `spatial`, or `trigram`. `trigram`
         /// is only available on PostgreSQL and lets `contains`, `startsWith`, and
         /// `endsWith` queries on string columns use an index.
+        /// Relationship columns can be indexed only on the side that stores the
+        /// related ID on this table: either side of a one-to-one, the parent side of a
+        /// many-to-one, or the child side of a one-to-many. Many-to-many
+        /// relationships, the parent side of a one-to-many, and the child side of a
+        /// many-to-one store nothing on this table and cannot be indexed.
         /// </para>
         /// </summary>
         public Task<Models.ColumnIndex> CreateIndex(string databaseId, string tableId, string key, Appwrite.Enums.TablesDBIndexType type, List<string> columns, List<Appwrite.Enums.OrderBy>? orders = null, List<long>? lengths = null, string? description = null)

@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -30,14 +32,15 @@ namespace Appwrite
         /// and -_.!~*'() is escaped, as encodeURIComponent does, so a value
         /// fills exactly the segment it replaces.
         /// </summary>
-        internal static string EncodePath(string? value)
+        internal static string EncodePath(object? value)
         {
-            if (value == "." || value == "..")
+            var segment = Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty;
+            if (segment == "." || segment == "..")
             {
                 throw new AppwriteException("Path parameter cannot be \".\" or \"..\"");
             }
 
-            return Uri.EscapeDataString(value ?? string.Empty)
+            return Uri.EscapeDataString(segment)
                 .Replace("%21", "!")
                 .Replace("%2A", "*")
                 .Replace("%27", "'")
@@ -93,12 +96,12 @@ namespace Appwrite
             _headers = new Dictionary<string, string>()
             {
                 { "content-type", "application/json" },
-                { "user-agent", $"AppwriteDotNetSDK/12.0.0 ({System.Environment.OSVersion.Platform}; {System.Environment.OSVersion.VersionString})"},
+                { "user-agent", $"AppwriteDotNetSDK/13.0.0 ({System.Environment.OSVersion.Platform}; {System.Environment.OSVersion.VersionString})"},
                 { "x-sdk-name", ".NET" },
                 { "x-sdk-platform", "server" },
                 { "x-sdk-language", "dotnet" },
-                { "x-sdk-version", "12.0.0"},
-                { "X-Appwrite-Response-Format", "2.7.2" }
+                { "x-sdk-version", "13.0.0"},
+                { "X-Appwrite-Response-Format", "2.8.1" }
             };
 
             _config = new Dictionary<string, string>();
@@ -222,6 +225,15 @@ namespace Appwrite
         {
             _config["forwardedUserAgent"] = value;
             AddHeader("X-Forwarded-User-Agent", value);
+
+            return this;
+        }
+
+        /// <summary>The IP address of the client that made the request</summary>
+        public Client SetForwardedIP(string value)
+        {
+            _config["forwardedIP"] = value;
+            AddHeader("X-Forwarded-IP", value);
 
             return this;
         }
@@ -521,6 +533,227 @@ namespace Appwrite
             {
                 return ((await response.Content.ReadAsByteArrayAsync()) as T)!;
             }
+        }
+
+        /// <summary>
+        /// Calls an endpoint that answers with server-sent events, and yields
+        /// each event as it arrives. Leaving the loop or cancelling the token
+        /// closes the connection.
+        /// </summary>
+        /// <exception cref="AppwriteException">
+        /// When the request is refused, or the stream sends an <c>error</c> event.
+        /// </exception>
+        public async IAsyncEnumerable<StreamEvent> Stream(
+            string method,
+            string path,
+            Dictionary<string, string> headers,
+            Dictionary<string, object?> parameters,
+            [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            var request = this.PrepareRequest(method, path, headers, parameters);
+
+            // The response is handed over once its headers are read, so the timeout
+            // of the HTTP client covers the wait for it and not the events that follow.
+            using var response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            var code = (int)response.StatusCode;
+
+            if (code >= 300 && code < 400)
+            {
+                var location = response.Headers.Location?.OriginalString ?? "";
+                var body = await response.Content.ReadAsStringAsync();
+
+                throw new AppwriteException($"Redirect to {location} not followed", code, "", body);
+            }
+
+            if (code >= 400)
+            {
+                throw StreamError(await response.Content.ReadAsStringAsync(), code);
+            }
+
+            using var content = await response.Content.ReadAsStreamAsync();
+            using var pending = new MemoryStream();
+            var buffer = new byte[8192];
+            var name = "";
+            var data = new List<string>();
+            var ended = false;
+
+            try
+            {
+                while (true)
+                {
+                    var read = await content.ReadAsync(buffer, 0, buffer.Length, cancellationToken);
+                    if (read == 0)
+                    {
+                        ended = true;
+                        break;
+                    }
+
+                    // Lines are cut on bytes and decoded whole, so a character split
+                    // between two reads is put back together first.
+                    var start = 0;
+                    while (start < read)
+                    {
+                        var end = Array.IndexOf(buffer, (byte)'\n', start, read - start);
+                        if (end == -1)
+                        {
+                            pending.Write(buffer, start, read - start);
+                            break;
+                        }
+
+                        pending.Write(buffer, start, end - start);
+                        start = end + 1;
+
+                        var length = (int)pending.Length;
+                        if (length > 0 && pending.GetBuffer()[length - 1] == (byte)'\r')
+                        {
+                            length--;
+                        }
+
+                        var line = Encoding.UTF8.GetString(pending.GetBuffer(), 0, length);
+                        pending.SetLength(0);
+
+                        if (line.Length == 0)
+                        {
+                            // A blank line ends the event; one without data is skipped.
+                            if (data.Count > 0)
+                            {
+                                var text = string.Join("\n", data);
+                                if (name == "error")
+                                {
+                                    throw StreamError(text);
+                                }
+
+                                yield return new StreamEvent(name.Length > 0 ? name : "message", StreamData(text));
+                            }
+
+                            name = "";
+                            data.Clear();
+                            continue;
+                        }
+
+                        // A line that starts with a colon is a comment, sent to keep the connection open.
+                        if (line[0] == ':')
+                        {
+                            continue;
+                        }
+
+                        var colon = line.IndexOf(':');
+                        var field = colon == -1 ? line : line.Substring(0, colon);
+                        var value = colon == -1 ? "" : line.Substring(colon + 1);
+                        if (value.Length > 0 && value[0] == ' ')
+                        {
+                            value = value.Substring(1);
+                        }
+
+                        if (field == "event")
+                        {
+                            name = value;
+                        }
+                        else if (field == "data")
+                        {
+                            data.Add(value);
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                if (!ended)
+                {
+                    EndTransfer(content, buffer);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Closes the connection of a response that is not over. Disposing the
+        /// response would first read on for up to two seconds, to reuse the
+        /// connection; a read that is cancelled closes it at once.
+        /// </summary>
+        private static void EndTransfer(Stream content, byte[] buffer)
+        {
+            using var cancellation = new CancellationTokenSource();
+
+            try
+            {
+                // What has already arrived is read without waiting, and only a waiting read can be cancelled.
+                for (var attempt = 0; attempt < 16; attempt++)
+                {
+                    var read = content.ReadAsync(buffer, 0, buffer.Length, cancellation.Token);
+                    if (read.IsCompleted)
+                    {
+                        if (read.GetAwaiter().GetResult() == 0)
+                        {
+                            return;
+                        }
+                        continue;
+                    }
+
+                    cancellation.Cancel();
+                    _ = read.ContinueWith(task => task.Exception, TaskScheduler.Default);
+                    return;
+                }
+            }
+            catch (Exception)
+            {
+                // The connection is already closed.
+            }
+        }
+
+        private static Dictionary<string, object> StreamData(string text)
+        {
+            try
+            {
+                var value = JsonSerializer.Deserialize<object>(text, DeserializerOptions);
+                if (value is Dictionary<string, object> map)
+                {
+                    return map;
+                }
+
+                // Data that is not a JSON object is kept under one key.
+                return new Dictionary<string, object>() { { "data", value! } };
+            }
+            catch (JsonException)
+            {
+                return new Dictionary<string, object>() { { "data", text } };
+            }
+        }
+
+        private static AppwriteException StreamError(string text, int status = 0)
+        {
+            var message = text;
+            var code = status;
+            var type = "";
+
+            try
+            {
+                using var document = JsonDocument.Parse(text);
+                var error = document.RootElement;
+
+                if (error.ValueKind == JsonValueKind.Object)
+                {
+                    if (error.TryGetProperty("message", out var messageElement) && messageElement.ValueKind == JsonValueKind.String)
+                    {
+                        message = messageElement.GetString() ?? text;
+                    }
+
+                    if (status == 0 && error.TryGetProperty("code", out var codeElement) && codeElement.ValueKind == JsonValueKind.Number && codeElement.TryGetInt32(out var number))
+                    {
+                        code = number;
+                    }
+
+                    if (error.TryGetProperty("type", out var typeElement) && typeElement.ValueKind == JsonValueKind.String)
+                    {
+                        type = typeElement.GetString() ?? "";
+                    }
+                }
+            }
+            catch (JsonException)
+            {
+                // Not JSON: the text is the message.
+            }
+
+            return new AppwriteException(message, code, type, text);
         }
 
         public async Task<T> ChunkedUpload<T>(

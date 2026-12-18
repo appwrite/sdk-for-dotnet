@@ -54,7 +54,7 @@ namespace Appwrite.Services
         /// Create a new site.
         /// </para>
         /// </summary>
-        public Task<Models.Site> Create(string siteId, string name, Appwrite.Enums.Framework framework, Appwrite.Enums.BuildRuntime buildRuntime, bool? enabled = null, bool? logging = null, long? timeout = null, string? installCommand = null, string? buildCommand = null, string? startCommand = null, string? outputDirectory = null, Appwrite.Enums.Adapter? adapter = null, string? installationId = null, string? fallbackFile = null, string? providerRepositoryId = null, string? providerBranch = null, bool? providerSilentMode = null, string? providerRootDirectory = null, List<string>? providerBranches = null, List<string>? providerPaths = null, string? buildSpecification = null, string? runtimeSpecification = null, long? deploymentRetention = null, List<Appwrite.Enums.ProjectKeyScopes>? scopes = null, string? description = null)
+        public Task<Models.Site> Create(string siteId, string name, Appwrite.Enums.Framework framework, Appwrite.Enums.BuildRuntime buildRuntime, bool? enabled = null, bool? logging = null, long? timeout = null, string? installCommand = null, string? buildCommand = null, string? startCommand = null, string? outputDirectory = null, Appwrite.Enums.Adapter? adapter = null, string? installationId = null, string? fallbackFile = null, string? providerRepositoryId = null, string? providerBranch = null, bool? providerSilentMode = null, string? providerRootDirectory = null, List<string>? providerBranches = null, List<string>? providerPaths = null, string? buildSpecification = null, string? runtimeSpecification = null, long? deploymentRetention = null, List<Appwrite.Enums.ProjectKeyScopes>? scopes = null, string? description = null, bool? providerComments = null, bool? providerDeployments = null, bool? providerStatuses = null)
         {
             var apiPath = "/sites";
 
@@ -84,7 +84,10 @@ namespace Appwrite.Services
                 { "runtimeSpecification", runtimeSpecification },
                 { "deploymentRetention", deploymentRetention },
                 { "scopes", scopes?.Select(e => e.Value).ToList() },
-                { "description", description }
+                { "description", description },
+                { "providerComments", providerComments },
+                { "providerDeployments", providerDeployments },
+                { "providerStatuses", providerStatuses }
             };
 
             var apiHeaders = new Dictionary<string, string>()
@@ -114,13 +117,14 @@ namespace Appwrite.Services
         /// instance.
         /// </para>
         /// </summary>
-        public Task<Models.FrameworkList> ListFrameworks(bool? total = null)
+        public Task<Models.FrameworkList> ListFrameworks(bool? total = null, List<string>? queries = null)
         {
             var apiPath = "/sites/frameworks";
 
             var apiParameters = new Dictionary<string, object?>()
             {
-                { "total", total }
+                { "total", total },
+                { "queries", queries }
             };
 
             var apiHeaders = new Dictionary<string, string>()
@@ -222,7 +226,7 @@ namespace Appwrite.Services
         /// Update site by its unique ID.
         /// </para>
         /// </summary>
-        public Task<Models.Site> Update(string siteId, string name, Appwrite.Enums.Framework framework, bool? enabled = null, bool? logging = null, long? timeout = null, string? installCommand = null, string? buildCommand = null, string? startCommand = null, string? outputDirectory = null, Appwrite.Enums.BuildRuntime? buildRuntime = null, Appwrite.Enums.Adapter? adapter = null, string? fallbackFile = null, string? installationId = null, string? providerRepositoryId = null, string? providerBranch = null, bool? providerSilentMode = null, string? providerRootDirectory = null, List<string>? providerBranches = null, List<string>? providerPaths = null, string? buildSpecification = null, string? runtimeSpecification = null, long? deploymentRetention = null, List<Appwrite.Enums.ProjectKeyScopes>? scopes = null, string? description = null)
+        public Task<Models.Site> Update(string siteId, string name, Appwrite.Enums.Framework framework, bool? enabled = null, bool? logging = null, long? timeout = null, string? installCommand = null, string? buildCommand = null, string? startCommand = null, string? outputDirectory = null, Appwrite.Enums.BuildRuntime? buildRuntime = null, Appwrite.Enums.Adapter? adapter = null, string? fallbackFile = null, string? installationId = null, string? providerRepositoryId = null, string? providerBranch = null, bool? providerSilentMode = null, string? providerRootDirectory = null, List<string>? providerBranches = null, List<string>? providerPaths = null, string? buildSpecification = null, string? runtimeSpecification = null, long? deploymentRetention = null, List<Appwrite.Enums.ProjectKeyScopes>? scopes = null, string? description = null, bool? providerComments = null, bool? providerDeployments = null, bool? providerStatuses = null)
         {
             if (siteId == "")
             {
@@ -257,7 +261,10 @@ namespace Appwrite.Services
                 { "runtimeSpecification", runtimeSpecification },
                 { "deploymentRetention", deploymentRetention },
                 { "scopes", scopes?.Select(e => e.Value).ToList() },
-                { "description", description }
+                { "description", description },
+                { "providerComments", providerComments },
+                { "providerDeployments", providerDeployments },
+                { "providerStatuses", providerStatuses }
             };
 
             var apiHeaders = new Dictionary<string, string>()

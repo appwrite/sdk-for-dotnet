@@ -101,6 +101,45 @@ namespace Appwrite.Models
         [JsonPropertyName("mfaUpdatedAt")]
         public string MfaUpdatedAt { get; private set; }
 
+        [JsonPropertyName("city")]
+        public string? City { get; private set; }
+
+        [JsonPropertyName("timeZone")]
+        public string? TimeZone { get; private set; }
+
+        [JsonPropertyName("postalCode")]
+        public string? PostalCode { get; private set; }
+
+        [JsonPropertyName("latitude")]
+        public double? Latitude { get; private set; }
+
+        [JsonPropertyName("longitude")]
+        public double? Longitude { get; private set; }
+
+        [JsonPropertyName("continentCode")]
+        public string? ContinentCode { get; private set; }
+
+        [JsonPropertyName("weatherCode")]
+        public string? WeatherCode { get; private set; }
+
+        [JsonPropertyName("autonomousSystemNumber")]
+        public string? AutonomousSystemNumber { get; private set; }
+
+        [JsonPropertyName("autonomousSystemOrganization")]
+        public string? AutonomousSystemOrganization { get; private set; }
+
+        [JsonPropertyName("connectionType")]
+        public string? ConnectionType { get; private set; }
+
+        [JsonPropertyName("connectionUsageType")]
+        public string? ConnectionUsageType { get; private set; }
+
+        [JsonPropertyName("connectionOrganization")]
+        public string? ConnectionOrganization { get; private set; }
+
+        [JsonPropertyName("isp")]
+        public string? Isp { get; private set; }
+
         public Session(
             string id,
             string createdAt,
@@ -131,7 +170,20 @@ namespace Appwrite.Models
             bool current,
             List<string> factors,
             string secret,
-            string mfaUpdatedAt
+            string mfaUpdatedAt,
+            string? city,
+            string? timeZone,
+            string? postalCode,
+            double? latitude,
+            double? longitude,
+            string? continentCode,
+            string? weatherCode,
+            string? autonomousSystemNumber,
+            string? autonomousSystemOrganization,
+            string? connectionType,
+            string? connectionUsageType,
+            string? connectionOrganization,
+            string? isp
         )
         {
             Id = id;
@@ -164,6 +216,19 @@ namespace Appwrite.Models
             Factors = factors;
             Secret = secret;
             MfaUpdatedAt = mfaUpdatedAt;
+            City = city;
+            TimeZone = timeZone;
+            PostalCode = postalCode;
+            Latitude = latitude;
+            Longitude = longitude;
+            ContinentCode = continentCode;
+            WeatherCode = weatherCode;
+            AutonomousSystemNumber = autonomousSystemNumber;
+            AutonomousSystemOrganization = autonomousSystemOrganization;
+            ConnectionType = connectionType;
+            ConnectionUsageType = connectionUsageType;
+            ConnectionOrganization = connectionOrganization;
+            Isp = isp;
         }
 
         public static Session From(Dictionary<string, object> map) => new Session(
@@ -196,7 +261,24 @@ namespace Appwrite.Models
             current: (bool)(map.ContainsKey("current") ? map["current"] : false),
             factors: (map.ContainsKey("factors") ? map["factors"] : new List<object>()).ConvertToList<string>(),
             secret: (map.ContainsKey("secret") ? map["secret"] : "").ToString(),
-            mfaUpdatedAt: (map.ContainsKey("mfaUpdatedAt") ? map["mfaUpdatedAt"] : "").ToString()
+            mfaUpdatedAt: (map.ContainsKey("mfaUpdatedAt") ? map["mfaUpdatedAt"] : "").ToString(),
+            city: map.TryGetValue("city", out var city) ? city?.ToString() : null,
+            timeZone: map.TryGetValue("timeZone", out var timeZone) ? timeZone?.ToString() : null,
+            postalCode: map.TryGetValue("postalCode", out var postalCode) ? postalCode?.ToString() : null,
+            latitude: map.TryGetValue("latitude", out var numberRaw34) && numberRaw34 != null
+                                    ? Convert.ToDouble(numberRaw34)
+                                    : null,
+            longitude: map.TryGetValue("longitude", out var numberRaw35) && numberRaw35 != null
+                                    ? Convert.ToDouble(numberRaw35)
+                                    : null,
+            continentCode: map.TryGetValue("continentCode", out var continentCode) ? continentCode?.ToString() : null,
+            weatherCode: map.TryGetValue("weatherCode", out var weatherCode) ? weatherCode?.ToString() : null,
+            autonomousSystemNumber: map.TryGetValue("autonomousSystemNumber", out var autonomousSystemNumber) ? autonomousSystemNumber?.ToString() : null,
+            autonomousSystemOrganization: map.TryGetValue("autonomousSystemOrganization", out var autonomousSystemOrganization) ? autonomousSystemOrganization?.ToString() : null,
+            connectionType: map.TryGetValue("connectionType", out var connectionType) ? connectionType?.ToString() : null,
+            connectionUsageType: map.TryGetValue("connectionUsageType", out var connectionUsageType) ? connectionUsageType?.ToString() : null,
+            connectionOrganization: map.TryGetValue("connectionOrganization", out var connectionOrganization) ? connectionOrganization?.ToString() : null,
+            isp: map.TryGetValue("isp", out var isp) ? isp?.ToString() : null
         );
 
         public Dictionary<string, object?> ToMap() => new Dictionary<string, object?>()
@@ -230,7 +312,20 @@ namespace Appwrite.Models
             { "current", Current },
             { "factors", Factors },
             { "secret", Secret },
-            { "mfaUpdatedAt", MfaUpdatedAt }
+            { "mfaUpdatedAt", MfaUpdatedAt },
+            { "city", City },
+            { "timeZone", TimeZone },
+            { "postalCode", PostalCode },
+            { "latitude", Latitude },
+            { "longitude", Longitude },
+            { "continentCode", ContinentCode },
+            { "weatherCode", WeatherCode },
+            { "autonomousSystemNumber", AutonomousSystemNumber },
+            { "autonomousSystemOrganization", AutonomousSystemOrganization },
+            { "connectionType", ConnectionType },
+            { "connectionUsageType", ConnectionUsageType },
+            { "connectionOrganization", ConnectionOrganization },
+            { "isp", Isp }
         };
     }
 }

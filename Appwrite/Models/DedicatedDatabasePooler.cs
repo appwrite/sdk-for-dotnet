@@ -29,29 +29,13 @@ namespace Appwrite.Models
         [JsonPropertyName("readWriteSplitting")]
         public bool ReadWriteSplitting { get; private set; }
 
-        [JsonPropertyName("poolerCpuRequest")]
-        public string PoolerCpuRequest { get; private set; }
-
-        [JsonPropertyName("poolerCpuLimit")]
-        public string PoolerCpuLimit { get; private set; }
-
-        [JsonPropertyName("poolerMemoryRequest")]
-        public string PoolerMemoryRequest { get; private set; }
-
-        [JsonPropertyName("poolerMemoryLimit")]
-        public string PoolerMemoryLimit { get; private set; }
-
         public DedicatedDatabasePooler(
             bool enabled,
             string mode,
             long maxConnections,
             long defaultPoolSize,
             long port,
-            bool readWriteSplitting,
-            string poolerCpuRequest,
-            string poolerCpuLimit,
-            string poolerMemoryRequest,
-            string poolerMemoryLimit
+            bool readWriteSplitting
         )
         {
             Enabled = enabled;
@@ -60,10 +44,6 @@ namespace Appwrite.Models
             DefaultPoolSize = defaultPoolSize;
             Port = port;
             ReadWriteSplitting = readWriteSplitting;
-            PoolerCpuRequest = poolerCpuRequest;
-            PoolerCpuLimit = poolerCpuLimit;
-            PoolerMemoryRequest = poolerMemoryRequest;
-            PoolerMemoryLimit = poolerMemoryLimit;
         }
 
         public static DedicatedDatabasePooler From(Dictionary<string, object> map) => new DedicatedDatabasePooler(
@@ -72,11 +52,7 @@ namespace Appwrite.Models
             maxConnections: Convert.ToInt64((map.ContainsKey("maxConnections") ? map["maxConnections"] : 100)),
             defaultPoolSize: Convert.ToInt64((map.ContainsKey("defaultPoolSize") ? map["defaultPoolSize"] : 20)),
             port: Convert.ToInt64((map.ContainsKey("port") ? map["port"] : 6432)),
-            readWriteSplitting: (bool)(map.ContainsKey("readWriteSplitting") ? map["readWriteSplitting"] : false),
-            poolerCpuRequest: (map.ContainsKey("poolerCpuRequest") ? map["poolerCpuRequest"] : "").ToString(),
-            poolerCpuLimit: (map.ContainsKey("poolerCpuLimit") ? map["poolerCpuLimit"] : "").ToString(),
-            poolerMemoryRequest: (map.ContainsKey("poolerMemoryRequest") ? map["poolerMemoryRequest"] : "").ToString(),
-            poolerMemoryLimit: (map.ContainsKey("poolerMemoryLimit") ? map["poolerMemoryLimit"] : "").ToString()
+            readWriteSplitting: (bool)(map.ContainsKey("readWriteSplitting") ? map["readWriteSplitting"] : false)
         );
 
         public Dictionary<string, object?> ToMap() => new Dictionary<string, object?>()
@@ -86,11 +62,7 @@ namespace Appwrite.Models
             { "maxConnections", MaxConnections },
             { "defaultPoolSize", DefaultPoolSize },
             { "port", Port },
-            { "readWriteSplitting", ReadWriteSplitting },
-            { "poolerCpuRequest", PoolerCpuRequest },
-            { "poolerCpuLimit", PoolerCpuLimit },
-            { "poolerMemoryRequest", PoolerMemoryRequest },
-            { "poolerMemoryLimit", PoolerMemoryLimit }
+            { "readWriteSplitting", ReadWriteSplitting }
         };
     }
 }

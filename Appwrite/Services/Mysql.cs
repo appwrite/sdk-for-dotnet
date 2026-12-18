@@ -1218,7 +1218,7 @@ namespace Appwrite.Services
         /// Configure pool mode, max connections, and pool sizes.
         /// </para>
         /// </summary>
-        public Task<Models.DedicatedDatabasePooler> UpdatePooler(string databaseId, string? mode = null, long? maxConnections = null, long? defaultPoolSize = null, bool? readWriteSplitting = null, string? poolerCpuRequest = null, string? poolerCpuLimit = null, string? poolerMemoryRequest = null, string? poolerMemoryLimit = null)
+        public Task<Models.DedicatedDatabasePooler> UpdatePooler(string databaseId, string? mode = null, long? maxConnections = null, long? defaultPoolSize = null, bool? readWriteSplitting = null)
         {
             if (databaseId == "")
             {
@@ -1233,11 +1233,7 @@ namespace Appwrite.Services
                 { "mode", mode },
                 { "maxConnections", maxConnections },
                 { "defaultPoolSize", defaultPoolSize },
-                { "readWriteSplitting", readWriteSplitting },
-                { "poolerCpuRequest", poolerCpuRequest },
-                { "poolerCpuLimit", poolerCpuLimit },
-                { "poolerMemoryRequest", poolerMemoryRequest },
-                { "poolerMemoryLimit", poolerMemoryLimit }
+                { "readWriteSplitting", readWriteSplitting }
             };
 
             var apiHeaders = new Dictionary<string, string>()

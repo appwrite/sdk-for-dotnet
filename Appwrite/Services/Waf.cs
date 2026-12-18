@@ -157,7 +157,14 @@ namespace Appwrite.Services
         /// Create a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to
         /// tune the client-side proof-of-work cost, and `ttl` to control how long, in
         /// seconds, a visitor stays cleared after passing the challenge before being
-        /// challenged again. Conditions can match request attributes including `ip`
+        /// challenged again. Set `challengeType` to `password` and pass `password` (8
+        /// to 256 characters) to ask visitors for a password instead. On a password
+        /// challenge, `attempts` (1 to 100) sets how many wrong passwords one visitor
+        /// (per IP) may try before waiting, and `attemptsInterval` (60 to 86400) sets
+        /// the window, in seconds, those attempts are counted over. They default to 10
+        /// attempts per 300 seconds. Password challenges apply to sites and functions
+        /// only, not the API. Only a hash of the password is stored, and responses
+        /// never include it. Conditions can match request attributes including `ip`
         /// (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`,
         /// `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`,
         /// `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`,
@@ -166,7 +173,7 @@ namespace Appwrite.Services
         /// 
         /// </para>
         /// </summary>
-        public Task<Models.WafRuleChallenge> CreateChallengeRule(string ruleId, string resourceType, string name, string? resourceId = null, string? description = null, string? challengeType = null, long? priority = null, bool? enabled = null, List<string>? conditions = null, long? difficulty = null, long? ttl = null, object? schedule = null)
+        public Task<Models.WafRuleChallenge> CreateChallengeRule(string ruleId, string resourceType, string name, string? resourceId = null, string? description = null, string? challengeType = null, long? priority = null, bool? enabled = null, List<string>? conditions = null, long? difficulty = null, long? ttl = null, string? password = null, long? attempts = null, long? attemptsInterval = null, object? schedule = null)
         {
             var apiPath = "/waf/rules/challenge";
 
@@ -183,6 +190,9 @@ namespace Appwrite.Services
                 { "conditions", conditions },
                 { "difficulty", difficulty },
                 { "ttl", ttl },
+                { "password", password },
+                { "attempts", attempts },
+                { "attemptsInterval", attemptsInterval },
                 { "schedule", schedule }
             };
 
@@ -212,16 +222,25 @@ namespace Appwrite.Services
         /// Update a challenge WAF rule. Use `difficulty` (1 easiest to 5 hardest) to
         /// tune the client-side proof-of-work cost, and `ttl` to control how long, in
         /// seconds, a visitor stays cleared after passing the challenge before being
-        /// challenged again. Conditions can match request attributes including `ip`
-        /// (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`, `path`, `host`,
-        /// `country`, `continent`, `headers.<name>`, `query.<key>`, `queryKeys`,
-        /// `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`, `osVersion`,
-        /// `browser`, and `browserVersion`. Conditions on `city` and `state` require
-        /// the premium Geo DB addon.
+        /// challenged again. Set `challengeType` to `password` and pass `password` (8
+        /// to 256 characters) to ask visitors for a password instead. On a password
+        /// challenge, leave `password` out to keep the current one or send a new one
+        /// to replace it. `attempts` (1 to 100) sets how many wrong passwords one
+        /// visitor (per IP) may try before waiting, and `attemptsInterval` (60 to
+        /// 86400) sets the window, in seconds, those attempts are counted over. Leave
+        /// them out to keep the current values; a rule switched to `password` without
+        /// them gets 10 attempts per 300 seconds. Password challenges apply to sites
+        /// and functions only, not the API. Only a hash of the password is stored, and
+        /// responses never include it. Conditions can match request attributes
+        /// including `ip` (plain IPs or CIDR blocks like `10.0.0.0/8`), `method`,
+        /// `path`, `host`, `country`, `continent`, `headers.<name>`, `query.<key>`,
+        /// `queryKeys`, `accept`, `acceptLanguage`, `cookie`, `userAgent`, `os`,
+        /// `osVersion`, `browser`, and `browserVersion`. Conditions on `city` and
+        /// `state` require the premium Geo DB addon.
         /// 
         /// </para>
         /// </summary>
-        public Task<Models.WafRuleChallenge> UpdateChallengeRule(string ruleId, string? resourceType = null, string? resourceId = null, string? name = null, string? description = null, string? challengeType = null, long? priority = null, bool? enabled = null, List<string>? conditions = null, long? difficulty = null, long? ttl = null, object? schedule = null)
+        public Task<Models.WafRuleChallenge> UpdateChallengeRule(string ruleId, string? resourceType = null, string? resourceId = null, string? name = null, string? description = null, string? challengeType = null, long? priority = null, bool? enabled = null, List<string>? conditions = null, long? difficulty = null, long? ttl = null, string? password = null, long? attempts = null, long? attemptsInterval = null, object? schedule = null)
         {
             if (ruleId == "")
             {
@@ -243,6 +262,9 @@ namespace Appwrite.Services
                 { "conditions", conditions },
                 { "difficulty", difficulty },
                 { "ttl", ttl },
+                { "password", password },
+                { "attempts", attempts },
+                { "attemptsInterval", attemptsInterval },
                 { "schedule", schedule }
             };
 

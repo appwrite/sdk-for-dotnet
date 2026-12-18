@@ -41,6 +41,9 @@ namespace Appwrite.Models
         [JsonPropertyName("screenshotsGenerated")]
         public long ScreenshotsGenerated { get; private set; }
 
+        [JsonPropertyName("reviewCredits")]
+        public long ReviewCredits { get; private set; }
+
         [JsonPropertyName("members")]
         public long? Members { get; private set; }
 
@@ -125,6 +128,9 @@ namespace Appwrite.Models
         [JsonPropertyName("domains")]
         public long Domains { get; private set; }
 
+        [JsonPropertyName("analyticsProperties")]
+        public long AnalyticsProperties { get; private set; }
+
         [JsonPropertyName("activityLogs")]
         public long? ActivityLogs { get; private set; }
 
@@ -142,6 +148,33 @@ namespace Appwrite.Models
 
         [JsonPropertyName("alertLimit")]
         public long AlertLimit { get; private set; }
+
+        [JsonPropertyName("monitors")]
+        public long Monitors { get; private set; }
+
+        [JsonPropertyName("probes")]
+        public long Probes { get; private set; }
+
+        [JsonPropertyName("monitorsAllowProbes")]
+        public bool MonitorsAllowProbes { get; private set; }
+
+        [JsonPropertyName("alertInterval")]
+        public long AlertInterval { get; private set; }
+
+        [JsonPropertyName("probeInterval")]
+        public long ProbeInterval { get; private set; }
+
+        [JsonPropertyName("escalations")]
+        public long Escalations { get; private set; }
+
+        [JsonPropertyName("escalationSteps")]
+        public long EscalationSteps { get; private set; }
+
+        [JsonPropertyName("escalationRepeat")]
+        public long? EscalationRepeat { get; private set; }
+
+        [JsonPropertyName("alertRetention")]
+        public long AlertRetention { get; private set; }
 
         [JsonPropertyName("usage")]
         public UsageBillingPlan? Usage { get; private set; }
@@ -190,6 +223,9 @@ namespace Appwrite.Models
 
         [JsonPropertyName("supportsDedicatedDatabases")]
         public bool SupportsDedicatedDatabases { get; private set; }
+
+        [JsonPropertyName("supportsAI")]
+        public bool SupportsAI { get; private set; }
 
         [JsonPropertyName("supportsDisposableEmailValidation")]
         public bool SupportsDisposableEmailValidation { get; private set; }
@@ -259,6 +295,7 @@ namespace Appwrite.Models
             long storage,
             long imageTransformations,
             long screenshotsGenerated,
+            long reviewCredits,
             long? members,
             long webhooks,
             long wafRules,
@@ -287,12 +324,22 @@ namespace Appwrite.Models
             long topics,
             long authPhone,
             long domains,
+            long analyticsProperties,
             long? activityLogs,
             long usageLogs,
             List<string>? usageLogsIntervals,
             List<string>? usageAggregateOnlyMetrics,
             long projectInactivityDays,
             long alertLimit,
+            long monitors,
+            long probes,
+            bool monitorsAllowProbes,
+            long alertInterval,
+            long probeInterval,
+            long escalations,
+            long escalationSteps,
+            long? escalationRepeat,
+            long alertRetention,
             UsageBillingPlan? usage,
             BillingPlanAddon addons,
             bool budgetCapEnabled,
@@ -309,6 +356,7 @@ namespace Appwrite.Models
             bool supportsOrganizationRoles,
             bool supportsCredits,
             bool supportsDedicatedDatabases,
+            bool supportsAI,
             bool supportsDisposableEmailValidation,
             bool supportsCanonicalEmailValidation,
             bool supportsFreeEmailValidation,
@@ -340,6 +388,7 @@ namespace Appwrite.Models
             Storage = storage;
             ImageTransformations = imageTransformations;
             ScreenshotsGenerated = screenshotsGenerated;
+            ReviewCredits = reviewCredits;
             Members = members;
             Webhooks = webhooks;
             WafRules = wafRules;
@@ -368,12 +417,22 @@ namespace Appwrite.Models
             Topics = topics;
             AuthPhone = authPhone;
             Domains = domains;
+            AnalyticsProperties = analyticsProperties;
             ActivityLogs = activityLogs;
             UsageLogs = usageLogs;
             UsageLogsIntervals = usageLogsIntervals;
             UsageAggregateOnlyMetrics = usageAggregateOnlyMetrics;
             ProjectInactivityDays = projectInactivityDays;
             AlertLimit = alertLimit;
+            Monitors = monitors;
+            Probes = probes;
+            MonitorsAllowProbes = monitorsAllowProbes;
+            AlertInterval = alertInterval;
+            ProbeInterval = probeInterval;
+            Escalations = escalations;
+            EscalationSteps = escalationSteps;
+            EscalationRepeat = escalationRepeat;
+            AlertRetention = alertRetention;
             Usage = usage;
             Addons = addons;
             BudgetCapEnabled = budgetCapEnabled;
@@ -390,6 +449,7 @@ namespace Appwrite.Models
             SupportsOrganizationRoles = supportsOrganizationRoles;
             SupportsCredits = supportsCredits;
             SupportsDedicatedDatabases = supportsDedicatedDatabases;
+            SupportsAI = supportsAI;
             SupportsDisposableEmailValidation = supportsDisposableEmailValidation;
             SupportsCanonicalEmailValidation = supportsCanonicalEmailValidation;
             SupportsFreeEmailValidation = supportsFreeEmailValidation;
@@ -422,8 +482,9 @@ namespace Appwrite.Models
             storage: Convert.ToInt64((map.ContainsKey("storage") ? map["storage"] : 0)),
             imageTransformations: Convert.ToInt64((map.ContainsKey("imageTransformations") ? map["imageTransformations"] : 0)),
             screenshotsGenerated: Convert.ToInt64((map.ContainsKey("screenshotsGenerated") ? map["screenshotsGenerated"] : 0)),
-            members: map.TryGetValue("members", out var numberRaw11) && numberRaw11 != null
-                                    ? Convert.ToInt64(numberRaw11)
+            reviewCredits: Convert.ToInt64((map.ContainsKey("reviewCredits") ? map["reviewCredits"] : 0)),
+            members: map.TryGetValue("members", out var numberRaw12) && numberRaw12 != null
+                                    ? Convert.ToInt64(numberRaw12)
                                     : null,
             webhooks: Convert.ToInt64((map.ContainsKey("webhooks") ? map["webhooks"] : 0)),
             wafRules: Convert.ToInt64((map.ContainsKey("wafRules") ? map["wafRules"] : 0)),
@@ -442,14 +503,14 @@ namespace Appwrite.Models
             sites: Convert.ToInt64((map.ContainsKey("sites") ? map["sites"] : 0)),
             executions: Convert.ToInt64((map.ContainsKey("executions") ? map["executions"] : 0)),
             executionsRetentionCount: Convert.ToInt64((map.ContainsKey("executionsRetentionCount") ? map["executionsRetentionCount"] : 1000)),
-            deploymentRetention: map.TryGetValue("deploymentRetention", out var numberRaw29) && numberRaw29 != null
-                                    ? Convert.ToInt64(numberRaw29)
-                                    : null,
-            deploymentRetentionMax: map.TryGetValue("deploymentRetentionMax", out var numberRaw30) && numberRaw30 != null
+            deploymentRetention: map.TryGetValue("deploymentRetention", out var numberRaw30) && numberRaw30 != null
                                     ? Convert.ToInt64(numberRaw30)
                                     : null,
-            deploymentsRetentionCount: map.TryGetValue("deploymentsRetentionCount", out var numberRaw31) && numberRaw31 != null
+            deploymentRetentionMax: map.TryGetValue("deploymentRetentionMax", out var numberRaw31) && numberRaw31 != null
                                     ? Convert.ToInt64(numberRaw31)
+                                    : null,
+            deploymentsRetentionCount: map.TryGetValue("deploymentsRetentionCount", out var numberRaw32) && numberRaw32 != null
+                                    ? Convert.ToInt64(numberRaw32)
                                     : null,
             gBHours: Convert.ToInt64((map.ContainsKey("GBHours") ? map["GBHours"] : 0)),
             realtime: Convert.ToInt64((map.ContainsKey("realtime") ? map["realtime"] : 0)),
@@ -458,29 +519,41 @@ namespace Appwrite.Models
             topics: Convert.ToInt64((map.ContainsKey("topics") ? map["topics"] : 0)),
             authPhone: Convert.ToInt64((map.ContainsKey("authPhone") ? map["authPhone"] : 0)),
             domains: Convert.ToInt64((map.ContainsKey("domains") ? map["domains"] : 0)),
-            activityLogs: map.TryGetValue("activityLogs", out var numberRaw39) && numberRaw39 != null
-                                    ? Convert.ToInt64(numberRaw39)
+            analyticsProperties: Convert.ToInt64((map.ContainsKey("analyticsProperties") ? map["analyticsProperties"] : 0)),
+            activityLogs: map.TryGetValue("activityLogs", out var numberRaw41) && numberRaw41 != null
+                                    ? Convert.ToInt64(numberRaw41)
                                     : null,
             usageLogs: Convert.ToInt64((map.ContainsKey("usageLogs") ? map["usageLogs"] : 0)),
-            usageLogsIntervals: map.TryGetValue("usageLogsIntervals", out var arrayRaw41) && arrayRaw41 != null
-                                ? arrayRaw41.ConvertToList<string>()
+            usageLogsIntervals: map.TryGetValue("usageLogsIntervals", out var arrayRaw43) && arrayRaw43 != null
+                                ? arrayRaw43.ConvertToList<string>()
                                 : null,
-            usageAggregateOnlyMetrics: map.TryGetValue("usageAggregateOnlyMetrics", out var arrayRaw42) && arrayRaw42 != null
-                                ? arrayRaw42.ConvertToList<string>()
+            usageAggregateOnlyMetrics: map.TryGetValue("usageAggregateOnlyMetrics", out var arrayRaw44) && arrayRaw44 != null
+                                ? arrayRaw44.ConvertToList<string>()
                                 : null,
             projectInactivityDays: Convert.ToInt64((map.ContainsKey("projectInactivityDays") ? map["projectInactivityDays"] : 0)),
             alertLimit: Convert.ToInt64((map.ContainsKey("alertLimit") ? map["alertLimit"] : 80)),
-            usage: map.TryGetValue("usage", out var objectRaw45) && objectRaw45 != null
-                                    ? Appwrite.Models.UsageBillingPlan.From(map: objectRaw45 is JsonElement jsonObj45 ? jsonObj45.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)objectRaw45)
+            monitors: Convert.ToInt64((map.ContainsKey("monitors") ? map["monitors"] : 0)),
+            probes: Convert.ToInt64((map.ContainsKey("probes") ? map["probes"] : 0)),
+            monitorsAllowProbes: (bool)(map.ContainsKey("monitorsAllowProbes") ? map["monitorsAllowProbes"] : true),
+            alertInterval: Convert.ToInt64((map.ContainsKey("alertInterval") ? map["alertInterval"] : 0)),
+            probeInterval: Convert.ToInt64((map.ContainsKey("probeInterval") ? map["probeInterval"] : 0)),
+            escalations: Convert.ToInt64((map.ContainsKey("escalations") ? map["escalations"] : 0)),
+            escalationSteps: Convert.ToInt64((map.ContainsKey("escalationSteps") ? map["escalationSteps"] : 0)),
+            escalationRepeat: map.TryGetValue("escalationRepeat", out var numberRaw54) && numberRaw54 != null
+                                    ? Convert.ToInt64(numberRaw54)
                                     : null,
-            addons: Appwrite.Models.BillingPlanAddon.From(map: map["addons"] is JsonElement jsonObj46 ? jsonObj46.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)map["addons"]),
+            alertRetention: Convert.ToInt64((map.ContainsKey("alertRetention") ? map["alertRetention"] : 0)),
+            usage: map.TryGetValue("usage", out var objectRaw56) && objectRaw56 != null
+                                    ? Appwrite.Models.UsageBillingPlan.From(map: objectRaw56 is JsonElement jsonObj56 ? jsonObj56.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)objectRaw56)
+                                    : null,
+            addons: Appwrite.Models.BillingPlanAddon.From(map: map["addons"] is JsonElement jsonObj57 ? jsonObj57.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)map["addons"]),
             budgetCapEnabled: (bool)(map.ContainsKey("budgetCapEnabled") ? map["budgetCapEnabled"] : false),
             customSmtp: (bool)(map.ContainsKey("customSmtp") ? map["customSmtp"] : false),
             emailBranding: (bool)(map.ContainsKey("emailBranding") ? map["emailBranding"] : false),
             requiresPaymentMethod: (bool)(map.ContainsKey("requiresPaymentMethod") ? map["requiresPaymentMethod"] : true),
             requiresBillingAddress: (bool)(map.ContainsKey("requiresBillingAddress") ? map["requiresBillingAddress"] : false),
-            eligibleCountries: map.TryGetValue("eligibleCountries", out var arrayRaw52) && arrayRaw52 != null
-                                ? arrayRaw52.ConvertToList<string>()
+            eligibleCountries: map.TryGetValue("eligibleCountries", out var arrayRaw63) && arrayRaw63 != null
+                                ? arrayRaw63.ConvertToList<string>()
                                 : null,
             isAvailable: (bool)(map.ContainsKey("isAvailable") ? map["isAvailable"] : true),
             selfService: (bool)(map.ContainsKey("selfService") ? map["selfService"] : true),
@@ -490,34 +563,35 @@ namespace Appwrite.Models
             supportsOrganizationRoles: (bool)(map.ContainsKey("supportsOrganizationRoles") ? map["supportsOrganizationRoles"] : true),
             supportsCredits: (bool)(map.ContainsKey("supportsCredits") ? map["supportsCredits"] : false),
             supportsDedicatedDatabases: (bool)(map.ContainsKey("supportsDedicatedDatabases") ? map["supportsDedicatedDatabases"] : false),
+            supportsAI: (bool)(map.ContainsKey("supportsAI") ? map["supportsAI"] : false),
             supportsDisposableEmailValidation: (bool)(map.ContainsKey("supportsDisposableEmailValidation") ? map["supportsDisposableEmailValidation"] : false),
             supportsCanonicalEmailValidation: (bool)(map.ContainsKey("supportsCanonicalEmailValidation") ? map["supportsCanonicalEmailValidation"] : false),
             supportsFreeEmailValidation: (bool)(map.ContainsKey("supportsFreeEmailValidation") ? map["supportsFreeEmailValidation"] : false),
             supportsCorporateEmailValidation: (bool)(map.ContainsKey("supportsCorporateEmailValidation") ? map["supportsCorporateEmailValidation"] : false),
             supportsProjectSpecificRoles: (bool)(map.ContainsKey("supportsProjectSpecificRoles") ? map["supportsProjectSpecificRoles"] : false),
-            backupsEnabled: map.TryGetValue("backupsEnabled", out var boolRaw66) && boolRaw66 != null
-                                        ? (bool?)boolRaw66
+            backupsEnabled: map.TryGetValue("backupsEnabled", out var boolRaw78) && boolRaw78 != null
+                                        ? (bool?)boolRaw78
                                         : null,
             usagePerProject: (bool)(map.ContainsKey("usagePerProject") ? map["usagePerProject"] : true),
-            supportedAddons: Appwrite.Models.BillingPlanSupportedAddons.From(map: map["supportedAddons"] is JsonElement jsonObj68 ? jsonObj68.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)map["supportedAddons"]),
-            backupPolicies: map.TryGetValue("backupPolicies", out var numberRaw69) && numberRaw69 != null
-                                    ? Convert.ToInt64(numberRaw69)
+            supportedAddons: Appwrite.Models.BillingPlanSupportedAddons.From(map: map["supportedAddons"] is JsonElement jsonObj80 ? jsonObj80.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)map["supportedAddons"]),
+            backupPolicies: map.TryGetValue("backupPolicies", out var numberRaw81) && numberRaw81 != null
+                                    ? Convert.ToInt64(numberRaw81)
                                     : null,
             deploymentSize: Convert.ToInt64((map.ContainsKey("deploymentSize") ? map["deploymentSize"] : 0)),
             buildSize: Convert.ToInt64((map.ContainsKey("buildSize") ? map["buildSize"] : 0)),
             functionsIntervalMinimum: Convert.ToInt64((map.ContainsKey("functionsIntervalMinimum") ? map["functionsIntervalMinimum"] : 0)),
             functionsAllowCron: (bool)(map.ContainsKey("functionsAllowCron") ? map["functionsAllowCron"] : true),
             databasesAllowEncrypt: (bool)(map.ContainsKey("databasesAllowEncrypt") ? map["databasesAllowEncrypt"] : false),
-            limits: map.TryGetValue("limits", out var objectRaw75) && objectRaw75 != null
-                                    ? Appwrite.Models.BillingPlanLimits.From(map: objectRaw75 is JsonElement jsonObj75 ? jsonObj75.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)objectRaw75)
+            limits: map.TryGetValue("limits", out var objectRaw87) && objectRaw87 != null
+                                    ? Appwrite.Models.BillingPlanLimits.From(map: objectRaw87 is JsonElement jsonObj87 ? jsonObj87.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)objectRaw87)
                                     : null,
             @group: new Appwrite.Enums.BillingPlanGroup(map["group"].ToString()!),
-            program: map.TryGetValue("program", out var objectRaw77) && objectRaw77 != null
-                                    ? Appwrite.Models.Program.From(map: objectRaw77 is JsonElement jsonObj77 ? jsonObj77.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)objectRaw77)
+            program: map.TryGetValue("program", out var objectRaw89) && objectRaw89 != null
+                                    ? Appwrite.Models.Program.From(map: objectRaw89 is JsonElement jsonObj89 ? jsonObj89.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)objectRaw89)
                                     : null,
             databaseComputeCredit: Convert.ToDouble((map.ContainsKey("databaseComputeCredit") ? map["databaseComputeCredit"] : 0)),
-            dedicatedDatabases: map.TryGetValue("dedicatedDatabases", out var objectRaw79) && objectRaw79 != null
-                                    ? Appwrite.Models.BillingPlanDedicatedDatabaseLimits.From(map: objectRaw79 is JsonElement jsonObj79 ? jsonObj79.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)objectRaw79)
+            dedicatedDatabases: map.TryGetValue("dedicatedDatabases", out var objectRaw91) && objectRaw91 != null
+                                    ? Appwrite.Models.BillingPlanDedicatedDatabaseLimits.From(map: objectRaw91 is JsonElement jsonObj91 ? jsonObj91.Deserialize<Dictionary<string, object>>()! : (Dictionary<string, object>)objectRaw91)
                                     : null
         );
 
@@ -533,6 +607,7 @@ namespace Appwrite.Models
             { "storage", Storage },
             { "imageTransformations", ImageTransformations },
             { "screenshotsGenerated", ScreenshotsGenerated },
+            { "reviewCredits", ReviewCredits },
             { "members", Members },
             { "webhooks", Webhooks },
             { "wafRules", WafRules },
@@ -561,12 +636,22 @@ namespace Appwrite.Models
             { "topics", Topics },
             { "authPhone", AuthPhone },
             { "domains", Domains },
+            { "analyticsProperties", AnalyticsProperties },
             { "activityLogs", ActivityLogs },
             { "usageLogs", UsageLogs },
             { "usageLogsIntervals", UsageLogsIntervals },
             { "usageAggregateOnlyMetrics", UsageAggregateOnlyMetrics },
             { "projectInactivityDays", ProjectInactivityDays },
             { "alertLimit", AlertLimit },
+            { "monitors", Monitors },
+            { "probes", Probes },
+            { "monitorsAllowProbes", MonitorsAllowProbes },
+            { "alertInterval", AlertInterval },
+            { "probeInterval", ProbeInterval },
+            { "escalations", Escalations },
+            { "escalationSteps", EscalationSteps },
+            { "escalationRepeat", EscalationRepeat },
+            { "alertRetention", AlertRetention },
             { "usage", Usage?.ToMap() },
             { "addons", Addons?.ToMap() },
             { "budgetCapEnabled", BudgetCapEnabled },
@@ -583,6 +668,7 @@ namespace Appwrite.Models
             { "supportsOrganizationRoles", SupportsOrganizationRoles },
             { "supportsCredits", SupportsCredits },
             { "supportsDedicatedDatabases", SupportsDedicatedDatabases },
+            { "supportsAI", SupportsAI },
             { "supportsDisposableEmailValidation", SupportsDisposableEmailValidation },
             { "supportsCanonicalEmailValidation", SupportsCanonicalEmailValidation },
             { "supportsFreeEmailValidation", SupportsFreeEmailValidation },

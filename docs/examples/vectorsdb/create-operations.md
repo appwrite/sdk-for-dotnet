@@ -12,25 +12,17 @@ VectorsDB vectorsDB = new VectorsDB(client);
 
 Appwrite.Models.Transaction result = await vectorsDB.CreateOperations(
     transactionId: "<TRANSACTION_ID>",
-    operations: [
-	    {
-	        "action": "create",
-	        "databaseId": "<DATABASE_ID>",
-	        "collectionId": "<COLLECTION_ID>",
-	        "documentId": "<DOCUMENT_ID>",
-	        "data": {
-	            "embeddings": [
-	                0.12,
-	                -0.55,
-	                0.88,
-	                1.02
-	            ],
-	            "metadata": {
-	                "name": "First document"
-	            }
-	        }
-	    }
-	] // optional
+    operations: new List<object>
+    {
+        new Dictionary<string, object>
+        {
+            { "action", "create" },
+            { "databaseId", "<DATABASE_ID>" },
+            { "collectionId", "<COLLECTION_ID>" },
+            { "documentId", "<DOCUMENT_ID>" },
+            { "data", new Dictionary<string, object> { { "embeddings", new List<object> { 0.12, -0.55, 0.88, 1.02 } }, { "metadata", new Dictionary<string, object> { { "name", "First document" } } } } }
+        }
+    } // optional
 );
 
 ```

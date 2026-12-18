@@ -1209,8 +1209,10 @@ namespace Appwrite.Services
 
         /// <para>
         /// Generate recovery codes as backup for MFA flow. It's recommended to
-        /// generate and show then immediately after user successfully adds their
-        /// authehticator. Recovery codes can be used as a MFA verification type in
+        /// generate and show them immediately after the user successfully adds their
+        /// authenticator. Once MFA is enabled on the account, a recent MFA challenge
+        /// is required to generate them. Recovery codes can be used as a MFA
+        /// verification type in
         /// [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge)
         /// method.
         /// </para>
@@ -1248,8 +1250,10 @@ namespace Appwrite.Services
 
         /// <para>
         /// Generate recovery codes as backup for MFA flow. It's recommended to
-        /// generate and show then immediately after user successfully adds their
-        /// authehticator. Recovery codes can be used as a MFA verification type in
+        /// generate and show them immediately after the user successfully adds their
+        /// authenticator. Once MFA is enabled on the account, a recent MFA challenge
+        /// is required to generate them. Recovery codes can be used as a MFA
+        /// verification type in
         /// [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge)
         /// method.
         /// </para>
@@ -2828,6 +2832,201 @@ namespace Appwrite.Services
         }
 
         /// <para>
+        /// Start signing in on this device by approving the sign-in from another
+        /// device where the user is already signed in. Show the returned `url` as a QR
+        /// code, for example with the [QR code
+        /// avatar](/docs/references/cloud/client-web/avatars#getQR), and keep the
+        /// returned `secret` on this device. The signed-in device scans the code,
+        /// reads the request with [Get QR
+        /// token](/docs/references/cloud/client-web/account#getQRToken) and approves
+        /// or rejects it with [Update QR token
+        /// status](/docs/references/cloud/client-web/account#updateQRTokenStatus).
+        /// Meanwhile, poll [Get QR token
+        /// status](/docs/references/cloud/client-web/account#getQRTokenStatus) with
+        /// the token ID and secret, or subscribe to the `qrTokens.{tokenId}`
+        /// [Realtime](/docs/apis/realtime) channel. Once the status is `approved`,
+        /// exchange the token ID and secret for a session with [Create
+        /// session](/docs/references/cloud/client-web/account#createSession). The
+        /// token expires after 5 minutes.
+        /// </para>
+        /// </summary>
+        public Task<Models.QrToken> CreateQRToken(string url, bool? phrase = null)
+        {
+            var apiPath = "/account/tokens/qr";
+
+            var apiParameters = new Dictionary<string, object?>()
+            {
+                { "url", url },
+                { "phrase", phrase }
+            };
+
+            var apiHeaders = new Dictionary<string, string>()
+            {
+                { "X-Appwrite-Project", _client.GetConfig("project") },
+                { "content-type", "application/json" },
+                { "accept", "application/json" }
+            };
+
+
+            static Models.QrToken Convert(Dictionary<string, object> it)
+            {
+                return Models.QrToken.From(map: it);
+            }
+
+            return _client.Call<Models.QrToken>(
+                method: "POST",
+                path: apiPath,
+                headers: apiHeaders,
+                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
+                convert: Convert);
+
+        }
+
+        /// <para>
+        /// Get a QR token by its unique ID, as the signed-in user who scanned its QR
+        /// code. The response describes the device asking to be signed in, its IP,
+        /// country, browser and operating system, and the security phrase if one was
+        /// requested. Show these to the user before they approve or reject the sign-in
+        /// with [Update QR token
+        /// status](/docs/references/cloud/client-web/account#updateQRTokenStatus). The
+        /// secret is never included.
+        /// </para>
+        /// </summary>
+        public Task<Models.QrToken> GetQRToken(string tokenId)
+        {
+            if (tokenId == "")
+            {
+                throw new AppwriteException("Missing required parameter: \"tokenId\"");
+            }
+
+            var apiPath = "/account/tokens/qr/{tokenId}"
+                .Replace("{tokenId}", Client.EncodePath(tokenId));
+
+            var apiParameters = new Dictionary<string, object?>()
+            {
+            };
+
+            var apiHeaders = new Dictionary<string, string>()
+            {
+                { "X-Appwrite-Project", _client.GetConfig("project") },
+                { "accept", "application/json" }
+            };
+
+
+            static Models.QrToken Convert(Dictionary<string, object> it)
+            {
+                return Models.QrToken.From(map: it);
+            }
+
+            return _client.Call<Models.QrToken>(
+                method: "GET",
+                path: apiPath,
+                headers: apiHeaders,
+                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
+                convert: Convert);
+
+        }
+
+        /// <para>
+        /// Get the status of a QR token from the device that created it, using the
+        /// token ID and the secret returned by [Create QR
+        /// token](/docs/references/cloud/client-web/account#createQRToken). Poll this
+        /// endpoint every few seconds while the QR code is shown, or subscribe to the
+        /// `qrTokens.{tokenId}` [Realtime](/docs/apis/realtime) channel and call it
+        /// once after each time you connect, to catch a decision made before you were
+        /// listening. The status is `pending` until the signed-in user decides, then
+        /// `approved` or `rejected`, and `expired` if nobody decided in time. Once it
+        /// is `approved`, the response includes the ID of the user who approved, and
+        /// the token ID and secret can be exchanged for a session with [Create
+        /// session](/docs/references/cloud/client-web/account#createSession).
+        /// </para>
+        /// </summary>
+        public Task<Models.QrTokenApproval> GetQRTokenStatus(string tokenId, string secret)
+        {
+            if (tokenId == "")
+            {
+                throw new AppwriteException("Missing required parameter: \"tokenId\"");
+            }
+
+            var apiPath = "/account/tokens/qr/{tokenId}/status"
+                .Replace("{tokenId}", Client.EncodePath(tokenId));
+
+            var apiParameters = new Dictionary<string, object?>()
+            {
+                { "secret", secret }
+            };
+
+            var apiHeaders = new Dictionary<string, string>()
+            {
+                { "X-Appwrite-Project", _client.GetConfig("project") },
+                { "accept", "application/json" }
+            };
+
+
+            static Models.QrTokenApproval Convert(Dictionary<string, object> it)
+            {
+                return Models.QrTokenApproval.From(map: it);
+            }
+
+            return _client.Call<Models.QrTokenApproval>(
+                method: "GET",
+                path: apiPath,
+                headers: apiHeaders,
+                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
+                convert: Convert);
+
+        }
+
+        /// <para>
+        /// Approve or reject a QR token as the signed-in user. Approving lets the
+        /// device that created the token sign in as this user: it exchanges the token
+        /// ID and its secret for a session with [Create
+        /// session](/docs/references/cloud/client-web/account#createSession). If the
+        /// user has MFA enabled, they can only approve from a session that completed
+        /// it, and the new session does not ask for a second factor again. Only a
+        /// pending token that has not expired can be updated, and the first decision
+        /// is final. Before approving, show the user the device details from [Get QR
+        /// token](/docs/references/cloud/client-web/account#getQRToken).
+        /// </para>
+        /// </summary>
+        public Task<Models.QrToken> UpdateQRTokenStatus(string tokenId, Appwrite.Enums.QRTokenStatus status)
+        {
+            if (tokenId == "")
+            {
+                throw new AppwriteException("Missing required parameter: \"tokenId\"");
+            }
+
+            var apiPath = "/account/tokens/qr/{tokenId}/status"
+                .Replace("{tokenId}", Client.EncodePath(tokenId));
+
+            var apiParameters = new Dictionary<string, object?>()
+            {
+                { "status", status?.Value }
+            };
+
+            var apiHeaders = new Dictionary<string, string>()
+            {
+                { "X-Appwrite-Project", _client.GetConfig("project") },
+                { "content-type", "application/json" },
+                { "accept", "application/json" }
+            };
+
+
+            static Models.QrToken Convert(Dictionary<string, object> it)
+            {
+                return Models.QrToken.From(map: it);
+            }
+
+            return _client.Call<Models.QrToken>(
+                method: "PATCH",
+                path: apiPath,
+                headers: apiHeaders,
+                parameters: apiParameters.Where(it => it.Value != null).ToDictionary(it => it.Key, it => it.Value)!,
+                convert: Convert);
+
+        }
+
+        /// <para>
         /// Use this endpoint to send a verification message to your user email address
         /// to confirm they are the valid owners of that address. Both the **userId**
         /// and **secret** arguments will be passed as query parameters to the URL you
@@ -2836,7 +3035,7 @@ namespace Appwrite.Services
         /// verification process by verifying both the **userId** and **secret**
         /// parameters. Learn more about how to [complete the verification
         /// process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification).
-        /// The verification link sent to the user's email address is valid for 7 days.
+        /// The verification link sent to the user's email address is valid for 1 hour.
         /// 
         /// Please note that in order to avoid a [Redirect
         /// Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md),
@@ -2885,7 +3084,7 @@ namespace Appwrite.Services
         /// verification process by verifying both the **userId** and **secret**
         /// parameters. Learn more about how to [complete the verification
         /// process](https://appwrite.io/docs/references/cloud/client-web/account#updateVerification).
-        /// The verification link sent to the user's email address is valid for 7 days.
+        /// The verification link sent to the user's email address is valid for 1 hour.
         /// 
         /// Please note that in order to avoid a [Redirect
         /// Attack](https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md),
@@ -3102,8 +3301,7 @@ namespace Appwrite.Services
         /// [accountUpdatePhone](https://appwrite.io/docs/references/cloud/client-web/account#updatePhone)
         /// endpoint. Learn more about how to [complete the verification
         /// process](https://appwrite.io/docs/references/cloud/client-web/account#updatePhoneVerification).
-        /// The verification code sent to the user's phone number is valid for 15
-        /// minutes.
+        /// The verification code sent to the user's phone number is valid for 1 hour.
         /// </para>
         /// </summary>
         public Task<Models.Token> CreatePhoneVerification()

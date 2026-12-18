@@ -22,6 +22,9 @@ Appwrite.Models.WafRuleChallenge result = await waf.CreateChallengeRule(
     conditions: new List<string>(), // optional
     difficulty: 1, // optional
     ttl: 900, // optional
+    password: "password", // optional
+    attempts: 1, // optional
+    attemptsInterval: 60, // optional
     schedule: [object] // optional
 );
 

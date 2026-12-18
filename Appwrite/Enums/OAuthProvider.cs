@@ -18,9 +18,11 @@ namespace Appwrite.Enums
         public static OAuthProvider Auth0 => new OAuthProvider("auth0");
         public static OAuthProvider Authentik => new OAuthProvider("authentik");
         public static OAuthProvider Autodesk => new OAuthProvider("autodesk");
+        public static OAuthProvider Bird => new OAuthProvider("bird");
         public static OAuthProvider Bitbucket => new OAuthProvider("bitbucket");
         public static OAuthProvider Bitly => new OAuthProvider("bitly");
         public static OAuthProvider Box => new OAuthProvider("box");
+        public static OAuthProvider Clerk => new OAuthProvider("clerk");
         public static OAuthProvider Cloudflare => new OAuthProvider("cloudflare");
         public static OAuthProvider Dailymotion => new OAuthProvider("dailymotion");
         public static OAuthProvider Discord => new OAuthProvider("discord");
@@ -60,6 +62,7 @@ namespace Appwrite.Enums
         public static OAuthProvider Spotify => new OAuthProvider("spotify");
         public static OAuthProvider Strava => new OAuthProvider("strava");
         public static OAuthProvider Stripe => new OAuthProvider("stripe");
+        public static OAuthProvider Supabase => new OAuthProvider("supabase");
         public static OAuthProvider Tiktok => new OAuthProvider("tiktok");
         public static OAuthProvider Tradeshift => new OAuthProvider("tradeshift");
         public static OAuthProvider TradeshiftBox => new OAuthProvider("tradeshiftBox");

@@ -12,17 +12,17 @@ Databases databases = new Databases(client);
 
 Appwrite.Models.Transaction result = await databases.CreateOperations(
     transactionId: "<TRANSACTION_ID>",
-    operations: [
-	    {
-	        "action": "create",
-	        "databaseId": "<DATABASE_ID>",
-	        "collectionId": "<COLLECTION_ID>",
-	        "documentId": "<DOCUMENT_ID>",
-	        "data": {
-	            "name": "Walter O'Brien"
-	        }
-	    }
-	] // optional
+    operations: new List<object>
+    {
+        new Dictionary<string, object>
+        {
+            { "action", "create" },
+            { "databaseId", "<DATABASE_ID>" },
+            { "collectionId", "<COLLECTION_ID>" },
+            { "documentId", "<DOCUMENT_ID>" },
+            { "data", new Dictionary<string, object> { { "name", "Walter O'Brien" } } }
+        }
+    } // optional
 );
 
 ```
