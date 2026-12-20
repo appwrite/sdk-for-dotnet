@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -17,6 +18,11 @@ namespace Appwrite
 {
     public class Client
     {
+        /// <summary>The ActivitySource name used for SDK request tracing.</summary>
+        public const string ActivitySourceName = "Appwrite";
+
+        private static readonly ActivitySource RequestActivitySource = new ActivitySource(ActivitySourceName);
+
         public string Endpoint => _endpoint;
         public Dictionary<string, string> Config => _config;
 
@@ -33,9 +39,7 @@ namespace Appwrite
         internal static string EncodePath(string? value)
         {
             if (value == "." || value == "..")
-            {
-                throw new AppwriteException("Path parameter cannot be \".\" or \"..\"");
-            }
+             throw new AppwriteException("Path parameter cannot be \".\" or \"..\"");   
 
             return Uri.EscapeDataString(value ?? string.Empty)
                 .Replace("%21", "!")
@@ -134,6 +138,57 @@ namespace Appwrite
                 AllowAutoRedirect = false,
                 UseCookies = false
             };
+        }
+
+        private static Activity? StartRequestActivity(string operationName, string method)
+        {
+            var parent = Activity.Current;
+            if (parent != null && parent.IdFormat != ActivityIdFormat.W3C)
+            {
+                return null;
+            }
+
+            var parentContext = parent == null
+                ? default
+                : new ActivityContext(parent.TraceId, parent.SpanId, parent.ActivityTraceFlags);
+            var activity = RequestActivitySource.StartActivity(operationName, ActivityKind.Client, parentContext);
+            if (activity != null)
+            {
+                activity.SetTag("http.request.method", GetSafeMethod(method));
+            }
+
+            return activity;
+        }
+
+        private static string GetSafeMethod(string method)
+        {
+            switch (method.ToUpperInvariant())
+            {
+                case "GET":
+                case "POST":
+                case "PUT":
+                case "PATCH":
+                case "DELETE":
+                case "HEAD":
+                case "OPTIONS":
+                    return method.ToUpperInvariant();
+                default:
+                    return "OTHER";
+            }
+        }
+
+        private static void SetRequestOutcome(Activity? activity, string outcome)
+        {
+            if (activity == null)
+            {
+                return;
+            }
+
+            activity.SetTag("appwrite.outcome", outcome);
+            if (outcome != "success")
+            {
+                activity.SetStatus(ActivityStatusCode.Error);
+            }
         }
 
         public Client SetEndpoint(string endpoint)
@@ -379,48 +434,100 @@ namespace Appwrite
             Dictionary<string, string> headers,
             Dictionary<string, object?> parameters)
         {
-            var request = this.PrepareRequest(method, path, headers, parameters);
+            var activity = StartRequestActivity("appwrite.redirect", method);
 
-            var response = await _httpForRedirect.SendAsync(request);
-            var code = (int)response.StatusCode;
-
-            if (code >= 400)
+            try
             {
-                var text = await response.Content.ReadAsStringAsync();
-                var message = "";
-                var type = "";
-
-                string contentType = string.Empty;
-                if (response.Content.Headers.TryGetValues("Content-Type", out var contentTypes))
+                var request = this.PrepareRequest(method, path, headers, parameters);
+                HttpResponseMessage? response = null;
+                try
                 {
-                    contentType = contentTypes.FirstOrDefault() ?? string.Empty;
-                }
+                    response = await _httpForRedirect.SendAsync(request);
+                    var code = (int)response.StatusCode;
+                    activity?.SetTag("http.response.status_code", code);
 
-                if (contentType.Contains("application/json"))
+                    if (response.Headers.Contains("x-appwrite-warning"))
+                    {
+                        activity?.SetTag("appwrite.response.warning", true);
+                    }
+
+                    if (code >= 400)
+                    {
+                        activity?.SetTag("appwrite.outcome", "http_error");
+                        activity?.SetStatus(ActivityStatusCode.Error);
+
+                        var text = await response.Content.ReadAsStringAsync();
+                        var message = "";
+                        var type = "";
+
+                        string contentType = string.Empty;
+                        if (response.Content.Headers.TryGetValues("Content-Type", out var contentTypes))
+                        {
+                            contentType = contentTypes.FirstOrDefault() ?? string.Empty;
+                        }
+
+                        if (contentType.Contains("application/json"))
+                        {
+                            try
+                            {
+                                using var errorDoc = JsonDocument.Parse(text);
+                                message = errorDoc.RootElement.GetProperty("message").GetString() ?? "";
+                                if (errorDoc.RootElement.TryGetProperty("type", out var typeElement))
+                                {
+                                    type = typeElement.GetString() ?? "";
+                                }
+                            }
+                            catch
+                            {
+                                message = text;
+                            }
+                        }
+                        else
+                        {
+                            message = text;
+                        }
+
+                        throw new AppwriteException(message, code, type, text);
+                    }
+
+                    SetRequestOutcome(activity, "success");
+                    return response.Headers.Location?.OriginalString ?? string.Empty;
+                }
+                finally
                 {
                     try
                     {
-                        using var errorDoc = JsonDocument.Parse(text);
-                        message = errorDoc.RootElement.GetProperty("message").GetString() ?? "";
-                        if (errorDoc.RootElement.TryGetProperty("type", out var typeElement))
-                        {
-                            type = typeElement.GetString() ?? "";
-                        }
+                        response?.Dispose();
                     }
-                    catch
+                    finally
                     {
-                        message = text;
+                        request.Dispose();
                     }
                 }
-                else
+            }
+            catch (HttpRequestException)
+            {
+                SetRequestOutcome(activity, "transport_error");
+                throw;
+            }
+            catch (OperationCanceledException)
+            {
+                SetRequestOutcome(activity, "transport_error");
+                throw;
+            }
+            catch
+            {
+                if (activity?.GetTagItem("appwrite.outcome") == null)
                 {
-                    message = text;
+                    SetRequestOutcome(activity, "error");
                 }
 
-                throw new AppwriteException(message, code, type, text);
+                throw;
             }
-
-            return response.Headers.Location?.OriginalString ?? string.Empty;
+            finally
+            {
+                activity?.Stop();
+            }
         }
 
         public Task<Dictionary<string, object?>> Call(
@@ -439,87 +546,136 @@ namespace Appwrite
             Dictionary<string, object?> parameters,
             Func<Dictionary<string, object>, T>? convert = null) where T : class
         {
-            var request = this.PrepareRequest(method, path, headers, parameters);
+            var activity = StartRequestActivity("appwrite.request", method);
 
-            var response = await _http.SendAsync(request);
-            var code = (int)response.StatusCode;
-
-            if (response.Headers.TryGetValues("x-appwrite-warning", out var warnings))
+            try
             {
-                foreach (var warning in warnings)
+                var request = this.PrepareRequest(method, path, headers, parameters);
+                HttpResponseMessage? response = null;
+                try
                 {
-                    Console.Error.WriteLine("Warning: " + warning);
+                    response = await _http.SendAsync(request);
+                    var code = (int)response.StatusCode;
+                    activity?.SetTag("http.response.status_code", code);
+
+                    if (response.Headers.Contains("x-appwrite-warning"))
+                    {
+                        activity?.SetTag("appwrite.response.warning", true);
+                    }
+
+                    string contentType = string.Empty;
+                    if (response.Content.Headers.TryGetValues("Content-Type", out var contentTypes))
+                    {
+                        contentType = contentTypes.FirstOrDefault() ?? string.Empty;
+                    }
+
+                    var isJson = contentType.Contains("application/json");
+
+                    if (code >= 300 && code < 400)
+                    {
+                        SetRequestOutcome(activity, "http_error");
+                        var location = response.Headers.Location?.OriginalString ?? "";
+                        var body = await response.Content.ReadAsStringAsync();
+
+                        throw new AppwriteException($"Redirect to {location} not followed", code, "", body);
+                    }
+
+                    if (code >= 400)
+                    {
+                        SetRequestOutcome(activity, "http_error");
+                        var text = await response.Content.ReadAsStringAsync();
+                        var message = "";
+                        var type = "";
+
+                        if (isJson)
+                        {
+                            try
+                            {
+                                using var errorDoc = JsonDocument.Parse(text);
+                                message = errorDoc.RootElement.GetProperty("message").GetString() ?? "";
+                                if (errorDoc.RootElement.TryGetProperty("type", out var typeElement))
+                                {
+                                    type = typeElement.GetString() ?? "";
+                                }
+                            }
+                            catch
+                            {
+                                message = text;
+                            }
+                        }
+                        else
+                        {
+                            message = text;
+                        }
+
+                        throw new AppwriteException(message, code, type, text);
+                    }
+
+                    if (isJson)
+                    {
+                        var responseString = await response.Content.ReadAsStringAsync();
+
+                        var dict = JsonSerializer.Deserialize<Dictionary<string, object>>(
+                            responseString,
+                            DeserializerOptions);
+
+                        if (convert != null && dict != null)
+                        {
+                            var converted = convert(dict);
+                            SetRequestOutcome(activity, "success");
+                            return converted;
+                        }
+
+                        SetRequestOutcome(activity, "success");
+                        return (dict as T)!;
+                    }
+                    else if (typeof(T) == typeof(string))
+                    {
+                        var responseString = await response.Content.ReadAsStringAsync();
+                        SetRequestOutcome(activity, "success");
+                        return (responseString as T)!;
+                    }
+                    else
+                    {
+                        var responseBytes = await response.Content.ReadAsByteArrayAsync();
+                        SetRequestOutcome(activity, "success");
+                        return (responseBytes as T)!;
+                    }
                 }
-            }
-
-            string contentType = string.Empty;
-            if (response.Content.Headers.TryGetValues("Content-Type", out var contentTypes))
-            {
-                contentType = contentTypes.FirstOrDefault() ?? string.Empty;
-            }
-
-            var isJson = contentType.Contains("application/json");
-
-            if (code >= 300 && code < 400)
-            {
-                var location = response.Headers.Location?.OriginalString ?? "";
-                var body = await response.Content.ReadAsStringAsync();
-
-                throw new AppwriteException($"Redirect to {location} not followed", code, "", body);
-            }
-
-            if (code >= 400)
-            {
-                var text = await response.Content.ReadAsStringAsync();
-                var message = "";
-                var type = "";
-
-                if (isJson)
+                finally
                 {
                     try
                     {
-                        using var errorDoc = JsonDocument.Parse(text);
-                        message = errorDoc.RootElement.GetProperty("message").GetString() ?? "";
-                        if (errorDoc.RootElement.TryGetProperty("type", out var typeElement))
-                        {
-                            type = typeElement.GetString() ?? "";
-                        }
+                        response?.Dispose();
                     }
-                    catch
+                    finally
                     {
-                        message = text;
+                        request.Dispose();
                     }
                 }
-                else
+            }
+            catch (HttpRequestException)
+            {
+                SetRequestOutcome(activity, "transport_error");
+                throw;
+            }
+            catch (OperationCanceledException)
+            {
+                SetRequestOutcome(activity, "transport_error");
+                throw;
+            }
+            catch
+            {
+                if (activity?.GetTagItem("appwrite.outcome") == null)
                 {
-                    message = text;
+                    SetRequestOutcome(activity, "error");
                 }
 
-                throw new AppwriteException(message, code, type, text);
+                throw;
             }
-
-            if (isJson)
+            finally
             {
-                var responseString = await response.Content.ReadAsStringAsync();
-
-                var dict = JsonSerializer.Deserialize<Dictionary<string, object>>(
-                    responseString,
-                    DeserializerOptions);
-
-                if (convert != null && dict != null)
-                {
-                    return convert(dict);
-                }
-
-                return (dict as T)!;
-            }
-            else if (typeof(T) == typeof(string))
-            {
-                return ((await response.Content.ReadAsStringAsync()) as T)!;
-            }
-            else
-            {
-                return ((await response.Content.ReadAsByteArrayAsync()) as T)!;
+                activity?.Stop();
             }
         }
 
