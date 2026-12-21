@@ -12,7 +12,7 @@ Appwrite is an open-source backend as a service server that abstracts and simpli
 
 ## Installation
 
-The package targets .NET Standard 2.0 and .NET Framework 4.6.2, so it runs on .NET 5 or later, .NET Core 2.0 or later, and .NET Framework 4.6.2 or later.
+The package targets .NET Standard 2.0, .NET Framework 4.6.2, and .NET 10. The .NET Standard target supports .NET 5 or later, .NET Core 2.0 or later, and .NET Framework 4.6.2 or later.
 
 Install it with the .NET CLI:
 
@@ -58,6 +58,13 @@ Console.WriteLine(user.Name);
 ```
 
 If you self-host Appwrite, use your own endpoint, such as `https://appwrite.example.com/v1`. During local development with a self-signed certificate, call `.SetSelfSigned(true)` to skip certificate verification. Never use it in production.
+
+### Request tracing and privacy
+The SDK emits `Activity` spans from the `Appwrite` activity source for API and redirect requests when a .NET listener or telemetry provider is configured. It does not log or export telemetry by itself. Spans contain only a fixed operation name, an allow-listed HTTP method, the response status code when available, a coarse outcome, and a boolean indicating whether the server sent a warning header. No URL, resource ID, query string, header value, body, warning text, or exception message is added to spans. Parent trace IDs may be used for correlation, but baggage and trace state are not copied to SDK spans.
+
+To observe server warning messages independently of tracing, subscribe to `Client.WarningReceived`. This opt-in event is raised for each warning header; consumers decide whether and how to log the text. Warning content is not included in spans.
+
+Instrumentation configured separately by the consuming application (for example, automatic `HttpClient` instrumentation) may collect additional request details; configure that instrumentation to redact sensitive data. `AppwriteException` continues to expose server error details for application error handling, so consumers should avoid logging its message or response when those may contain sensitive data.
 
 ### Error handling
 The SDK throws an `AppwriteException` when a request fails. It exposes `Message`, `Code`, `Type`, and `Response` properties that you can use to inspect the error.
