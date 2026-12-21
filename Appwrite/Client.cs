@@ -531,8 +531,8 @@ namespace Appwrite
                 try
                 {
                     response = await _http.SendAsync(request);
-                    var code = (int)response.StatusCode;
-                    activity?.SetTag("http.response.status_code", code);
+                    var statusCode = (int)response.StatusCode;
+                    activity?.SetTag("http.response.status_code", statusCode);
 
                     if (response.Headers.TryGetValues("x-appwrite-warning", out var warnings))
                     {
@@ -549,17 +549,17 @@ namespace Appwrite
 
                     var isJson = contentType.Contains("application/json");
 
-                    if (code >= 300 && code < 400)
+                    if (statusCode >= 300 && statusCode < 400)
                     {
                         SetRequestOutcome(activity, "http_error");
                         activity?.SetStatus(ActivityStatusCode.Error);
                         var location = response.Headers.Location?.OriginalString ?? "";
                         var body = await response.Content.ReadAsStringAsync();
 
-                        throw new AppwriteException($"Redirect to {location} not followed", code, "", body);
+                        throw new AppwriteException($"Redirect to {location} not followed", statusCode, "", body);
                     }
 
-                    if (code >= 400)
+                    if (statusCode >= 400)
                     {
                         SetRequestOutcome(activity, "http_error");
                         activity?.SetStatus(ActivityStatusCode.Error);
@@ -586,7 +586,7 @@ namespace Appwrite
                             message = text;
                         }
 
-                        throw new AppwriteException(message, code, type, text);
+                        throw new AppwriteException(message, statusCode, type, text);
                     }
 
                     if (isJson)
