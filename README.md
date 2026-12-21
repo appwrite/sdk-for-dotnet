@@ -62,6 +62,8 @@ If you self-host Appwrite, use your own endpoint, such as `https://appwrite.exam
 ### Request tracing and privacy
 The SDK emits `Activity` spans from the `Appwrite` activity source for API and redirect requests when a .NET listener or telemetry provider is configured. It does not log or export telemetry by itself. Spans contain only a fixed operation name, an allow-listed HTTP method, the response status code when available, a coarse outcome, and a boolean indicating whether the server sent a warning header. No URL, resource ID, query string, header value, body, warning text, or exception message is added to spans. Parent trace IDs may be used for correlation, but baggage and trace state are not copied to SDK spans.
 
+To observe server warning messages independently of tracing, subscribe to `Client.WarningReceived`. This opt-in event is raised for each warning header; consumers decide whether and how to log the text. Warning content is not included in spans.
+
 Instrumentation configured separately by the consuming application (for example, automatic `HttpClient` instrumentation) may collect additional request details; configure that instrumentation to redact sensitive data. `AppwriteException` continues to expose server error details for application error handling, so consumers should avoid logging its message or response when those may contain sensitive data.
 
 ### Error handling

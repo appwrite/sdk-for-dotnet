@@ -23,6 +23,9 @@ namespace Appwrite
 
         private static readonly ActivitySource RequestActivitySource = new ActivitySource(ActivitySourceName);
 
+        /// <summary>Raised for each server warning. Warning text is not included in tracing activities.</summary>
+        public event Action<string>? WarningReceived;
+
         public string Endpoint => _endpoint;
         public Dictionary<string, string> Config => _config;
 
@@ -419,7 +422,14 @@ namespace Appwrite
                     var statusCode = (int)httpResponse.StatusCode;
                     activity?.SetTag("http.response.status_code", statusCode);
 
-                    if (httpResponse.Headers.Contains("x-appwrite-warning")) activity?.SetTag("appwrite.response.warning", true);
+                    if (httpResponse.Headers.TryGetValues("x-appwrite-warning", out var warnings))
+                    {
+                        activity?.SetTag("appwrite.response.warning", true);
+                        foreach (var warning in warnings)
+                        {
+                            WarningReceived?.Invoke(warning);
+                        }
+                    }
 
                     if (statusCode >= 400)
                     {
@@ -524,8 +534,14 @@ namespace Appwrite
                     var code = (int)response.StatusCode;
                     activity?.SetTag("http.response.status_code", code);
 
-                    if (response.Headers.Contains("x-appwrite-warning"))
+                    if (response.Headers.TryGetValues("x-appwrite-warning", out var warnings))
+                    {
                         activity?.SetTag("appwrite.response.warning", true);
+                        foreach (var warning in warnings)
+                        {
+                            WarningReceived?.Invoke(warning);
+                        }
+                    }
 
                     string contentType = string.Empty;
                     if (response.Content.Headers.TryGetValues("Content-Type", out var contentTypes))
