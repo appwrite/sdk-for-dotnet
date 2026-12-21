@@ -12,7 +12,7 @@ Appwrite is an open-source backend as a service server that abstracts and simpli
 
 ## Installation
 
-The package targets .NET Standard 2.0 and .NET Framework 4.6.2, so it runs on .NET 5 or later, .NET Core 2.0 or later, and .NET Framework 4.6.2 or later.
+The package targets .NET Standard 2.0, .NET Framework 4.6.2, and .NET 10. The .NET Standard target supports .NET 5 or later, .NET Core 2.0 or later, and .NET Framework 4.6.2 or later.
 
 Install it with the .NET CLI:
 
